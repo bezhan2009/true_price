@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "landing-hero",
+      "description": "An artisan's workshop with tools and materials neatly arranged.",
+      "imageUrl": "https://images.unsplash.com/photo-1766499670904-edab815e8fe3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXJ0aXNhbiUyMHdvcmtzaG9wfGVufDB8fHx8MTc3MDA0NDk4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "artisan workshop"
+    },
+    {
+      "id": "landing-feature-1",
+      "description": "A close-up of a potter's hands shaping clay on a wheel.",
+      "imageUrl": "https://images.unsplash.com/photo-1582140099533-11fe4d348e01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwb3R0ZXJ5JTIwaGFuZHN8ZW58MHx8fHwxNzcwMDYwODE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pottery hands"
+    },
+    {
+      "id": "landing-feature-2",
+      "description": "A fashion designer sketching a new design in a notebook.",
+      "imageUrl": "https://images.unsplash.com/photo-1719947348980-70f8a6bb833b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmYXNoaW9uJTIwc2tldGNofGVufDB8fHx8MTc3MDA0NTUyOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fashion sketch"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for user Anna.",
+      "imageUrl": "https://images.unsplash.com/photo-1592621385612-4d7129426394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc3MDAxODk3OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "portfolio-1",
+      "description": "Handcrafted silver ring with a gemstone.",
+      "imageUrl": "https://images.unsplash.com/photo-1612239396116-4da3087f8f79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzaWx2ZXIlMjByaW5nfGVufDB8fHx8MTc2OTk0Mzg1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silver ring"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "Custom-painted leather jacket with intricate design.",
+      "imageUrl": "https://images.unsplash.com/photo-1517273570167-36c69226ab59?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWludGVkJTIwamFja2V0fGVufDB8fHx8MTc3MDA2MDgxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "painted jacket"
+    },
+    {
+      "id": "portfolio-3",
+      "description": "A set of minimalist ceramic vases.",
+      "imageUrl": "https://images.unsplash.com/photo-1723779235776-d6cc4831deb6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjZXJhbWljJTIwdmFzZXN8ZW58MHx8fHwxNzcwMDQ4MTYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ceramic vases"
+    },
+    {
+      "id": "portfolio-4",
+      "description": "Abstract oil painting on a large canvas.",
+      "imageUrl": "https://images.unsplash.com/photo-1541961017774-22349e4a1262?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMHBhaW50aW5nfGVufDB8fHx8MTc2OTk5OTU1Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract painting"
+    },
+    {
+      "id": "portfolio-5",
+      "description": "Hand-carved wooden sculpture of an animal.",
+      "imageUrl": "https://images.unsplash.com/photo-1756728585537-4666b10d5bfb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3b29kZW4lMjBzY3VscHR1cmV8ZW58MHx8fHwxNzcwMDYwODE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wooden sculpture"
+    },
+    {
+      "id": "portfolio-6",
+      "description": "A delicate piece of embroidered artwork.",
+      "imageUrl": "https://images.unsplash.com/photo-1720982018719-f2666caf447a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbWJyb2lkZXJ5JTIwYXJ0fGVufDB8fHx8MTc3MDA2MDgxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "embroidery art"
+    },
+    {
+      "id": "portfolio-7",
+      "description": "Blown glass pendant with swirling colors.",
+      "imageUrl": "https://images.unsplash.com/photo-1760067537140-ac464f0e167a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z2xhc3MlMjBwZW5kYW50fGVufDB8fHx8MTc3MDA2MDgxNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "glass pendant"
+    },
+    {
+      "id": "portfolio-8",
+      "description": "A stack of handmade journals with leather covers.",
+      "imageUrl": "https://images.unsplash.com/photo-1720534195942-d55d1760df95?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxsZWF0aGVyJTIwam91cm5hbHN8ZW58MHx8fHwxNzcwMDYwODE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leather journals"
+    },
+    {
+      "id": "craftsperson-1",
+      "description": "Portrait of a female painter.",
+      "imageUrl": "https://images.unsplash.com/photo-1752649935428-d88487abc878?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHx3b21hbiUyMHBhaW50ZXJ8ZW58MHx8fHwxNzcwMDYwODEzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman painter"
+    },
+    {
+      "id": "craftsperson-2",
+      "description": "Portrait of a male woodworker.",
+      "imageUrl": "https://images.unsplash.com/photo-1632237744722-d599c845b06d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYWxlJTIwd29vZHdvcmtlcnxlbnwwfHx8fDE3NzAwNjA4MTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male woodworker"
+    },
+    {
+      "id": "craftsperson-3",
+      "description": "Portrait of a person doing graphic design.",
+      "imageUrl": "https://images.unsplash.com/photo-1572044162444-ad60f128bdea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncmFwaGljJTIwZGVzaWduZXJ8ZW58MHx8fHwxNzcwMDQyMDU4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graphic designer"
+    },
+    {
+      "id": "craftsperson-4",
+      "description": "Portrait of a female jeweler.",
+      "imageUrl": "https://picsum.photos/seed/304/100/100",
+      "imageHint": "female jeweler"
+    },
+    {
+      "id": "craftsperson-5",
+      "description": "Portrait of a male writer.",
+      "imageUrl": "https://images.unsplash.com/photo-1729341325563-0514fe8e253f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtYWxlJTIwd3JpdGVyfGVufDB8fHx8MTc3MDA2MDgxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male writer"
+    },
+    {
+      "id": "content-gen-placeholder",
+      "description": "A placeholder image for the content generator.",
+      "imageUrl": "https://images.unsplash.com/photo-1661625079424-dc3870671f24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9kdWN0JTIwcGhvdG98ZW58MHx8fHwxNzcwMDE4MDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "product photo"
+    }
+  ]
 }
