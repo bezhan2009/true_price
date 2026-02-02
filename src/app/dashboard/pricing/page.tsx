@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { useFormState } from "react-dom";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { getPricingRecommendationAction } from "@/app/dashboard/actions";
