@@ -9,14 +9,14 @@ export default function ArPreviewPage() {
           <div className="mx-auto bg-primary/10 p-4 rounded-full w-fit">
             <Scan className="w-12 h-12 text-primary" />
           </div>
-          <CardTitle className="mt-4 font-headline text-2xl">AR Product Visualization</CardTitle>
+          <CardTitle className="mt-4 font-headline text-2xl">AR-визуализация продукта</CardTitle>
           <CardDescription>
-            Allow customers to preview products in their own space using augmented reality.
+            Позвольте клиентам просматривать товары в своем пространстве с помощью дополненной реальности.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">
-            This feature is currently under development. Soon, you'll be able to upload 3D models of your products and generate AR experiences for your customers right from this page.
+            Эта функция в настоящее время находится в разработке. Скоро вы сможете загружать 3D-модели своих продуктов и создавать AR-возможности для своих клиентов прямо с этой страницы.
           </p>
         </CardContent>
       </Card>

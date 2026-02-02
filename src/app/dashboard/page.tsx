@@ -13,14 +13,14 @@ import { dashboardStats, monthlyRevenue, clientSources } from "@/lib/placeholder
 
 const barChartConfig = {
   revenue: {
-    label: "Revenue",
+    label: "Выручка",
     color: "hsl(var(--primary))",
   },
 };
 
 const pieChartConfig = {
     clients: {
-        label: "Clients"
+        label: "Клиенты"
     },
     ...Object.fromEntries(clientSources.map(source => [source.source, { label: source.source, color: source.fill }]))
 }
@@ -46,9 +46,9 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle>Monthly Revenue</CardTitle>
+            <CardTitle>Месячная выручка</CardTitle>
             <CardDescription>
-              Your revenue over the last 6 months.
+              Ваша выручка за последние 6 месяцев.
             </CardDescription>
           </CardHeader>
           <CardContent className="pl-2">
@@ -75,9 +75,9 @@ export default function DashboardPage() {
         </Card>
         <Card className="lg:col-span-3">
           <CardHeader>
-            <CardTitle>Client Sources</CardTitle>
+            <CardTitle>Источники клиентов</CardTitle>
             <CardDescription>
-              Where your new clients are coming from.
+              Откуда приходят ваши новые клиенты.
             </CardDescription>
           </CardHeader>
           <CardContent>

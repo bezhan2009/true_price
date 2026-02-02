@@ -27,7 +27,7 @@ export default function ProfilePage() {
             <div className="pt-4">
                 <Button variant="outline">
                     <Edit className="mr-2 h-4 w-4" />
-                    Edit Profile
+                    Редактировать профиль
                 </Button>
             </div>
         </CardHeader>
@@ -36,7 +36,7 @@ export default function ProfilePage() {
             <p>{user.bio}</p>
           </div>
           <div className="mt-6">
-            <h3 className="text-lg font-headline font-semibold text-center mb-4">Skills</h3>
+            <h3 className="text-lg font-headline font-semibold text-center mb-4">Навыки</h3>
             <div className="flex flex-wrap gap-2 justify-center">
               {user.skills.map((skill) => (
                 <Badge key={skill} variant="secondary" className="text-sm px-3 py-1">

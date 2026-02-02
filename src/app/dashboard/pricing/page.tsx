@@ -23,15 +23,15 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { DollarSign, Percent, Tag, Lightbulb } from "lucide-react";
+import { DollarSign, Percent, Tag, Lightbulb, Loader } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const pricingSchema = z.object({
-  productDescription: z.string().min(10, "Please provide a detailed description."),
-  materialCosts: z.coerce.number().min(0, "Material costs must be a positive number."),
-  laborHours: z.coerce.number().min(0, "Labor hours must be a positive number."),
-  marketAnalysis: z.string().min(10, "Please provide some market context."),
-  desiredProfitMargin: z.coerce.number().min(0, "Profit margin must be a positive number."),
+  productDescription: z.string().min(10, "Пожалуйста, предоставьте подробное описание."),
+  materialCosts: z.coerce.number().min(0, "Стоимость материалов должна быть положительным числом."),
+  laborHours: z.coerce.number().min(0, "Рабочие часы должны быть положительным числом."),
+  marketAnalysis: z.string().min(10, "Пожалуйста, предоставьте некоторый рыночный контекст."),
+  desiredProfitMargin: z.coerce.number().min(0, "Маржа прибыли должна быть положительным числом."),
 });
 
 type PricingFormValues = z.infer<typeof pricingSchema>;
@@ -57,9 +57,9 @@ export default function PricingPage() {
       <div className="md:col-span-5">
         <Card>
           <CardHeader>
-            <CardTitle>Pricing Wizard</CardTitle>
+            <CardTitle>Мастер ценообразования</CardTitle>
             <CardDescription>
-              Get AI-powered pricing recommendations for your products.
+              Получите рекомендации по ценообразованию на основе ИИ.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -70,9 +70,9 @@ export default function PricingPage() {
                   name="productDescription"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Product Description</FormLabel>
+                      <FormLabel>Описание продукта</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="e.g., Hand-poured soy wax candle with lavender scent..." {...field} />
+                        <Textarea placeholder="например, Соевая свеча ручной работы с ароматом лаванды..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -83,9 +83,9 @@ export default function PricingPage() {
                   name="marketAnalysis"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Market Analysis</FormLabel>
+                      <FormLabel>Анализ рынка</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="e.g., Similar candles on Etsy sell for $20-$30..." {...field} />
+                        <Textarea placeholder="например, Похожие свечи на Etsy продаются за $20-$30..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -97,7 +97,7 @@ export default function PricingPage() {
                     name="materialCosts"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Material Costs ($)</FormLabel>
+                        <FormLabel>Затраты ($)</FormLabel>
                         <FormControl>
                           <Input type="number" {...field} />
                         </FormControl>
@@ -110,7 +110,7 @@ export default function PricingPage() {
                     name="laborHours"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Labor Hours</FormLabel>
+                        <FormLabel>Рабочие часы</FormLabel>
                         <FormControl>
                           <Input type="number" {...field} />
                         </FormControl>
@@ -123,7 +123,7 @@ export default function PricingPage() {
                     name="desiredProfitMargin"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Profit Margin (%)</FormLabel>
+                        <FormLabel>Маржа (%)</FormLabel>
                         <FormControl>
                           <Input type="number" {...field} />
                         </FormControl>
@@ -133,7 +133,7 @@ export default function PricingPage() {
                   />
                 </div>
                 <Button type="submit" disabled={formState.isSubmitting} className="w-full">
-                    {formState.isSubmitting ? "Calculating..." : "Get Recommendation"}
+                    {formState.isSubmitting ? "Расчет..." : "Получить рекомендацию"}
                     <DollarSign className="ml-2 h-4 w-4" />
                 </Button>
               </form>
@@ -144,18 +144,25 @@ export default function PricingPage() {
       <div className="md:col-span-7 space-y-4">
          {state?.error && (
             <Alert variant="destructive">
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Ошибка</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
             </Alert>
         )}
         
-        {state.result ? (
+        {formState.isSubmitting ? (
+             <div className="flex items-center justify-center h-full rounded-lg border border-dashed shadow-sm">
+                <div className="text-center text-muted-foreground">
+                    <Loader className="mx-auto h-12 w-12 animate-spin" />
+                    <p className="mt-4">Рассчитываем лучшую цену для вас...</p>
+                </div>
+            </div>
+        ) : state.result ? (
             <>
                 <Card className="bg-primary/5 border-primary/20">
                     <CardHeader>
                         <div className="flex items-center gap-2 text-primary">
                             <DollarSign className="h-6 w-6" />
-                            <CardTitle className="text-2xl font-headline">Recommended Price</CardTitle>
+                            <CardTitle className="text-2xl font-headline">Рекомендуемая цена</CardTitle>
                         </div>
                     </CardHeader>
                     <CardContent>
@@ -165,7 +172,7 @@ export default function PricingPage() {
                  <Card>
                     <CardHeader className="flex flex-row items-center gap-2">
                         <Tag className="h-5 w-5 text-muted-foreground" />
-                        <CardTitle>Discount Strategy</CardTitle>
+                        <CardTitle>Стратегия скидок</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="text-sm text-foreground/80">{state.result.discountStrategy}</p>
@@ -174,7 +181,7 @@ export default function PricingPage() {
                  <Card>
                     <CardHeader className="flex flex-row items-center gap-2">
                         <Lightbulb className="h-5 w-5 text-muted-foreground" />
-                        <CardTitle>Pricing Rationale</CardTitle>
+                        <CardTitle>Обоснование цены</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="text-sm text-foreground/80">{state.result.pricingRationale}</p>
@@ -185,7 +192,7 @@ export default function PricingPage() {
             <div className="flex items-center justify-center h-full rounded-lg border border-dashed shadow-sm">
                 <div className="text-center text-muted-foreground">
                     <DollarSign className="mx-auto h-12 w-12" />
-                    <p className="mt-4">Your pricing recommendation will appear here.</p>
+                    <p className="mt-4">Ваша ценовая рекомендация появится здесь.</p>
                 </div>
             </div>
         )}

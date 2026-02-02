@@ -2,11 +2,11 @@ import type { CraftspersonProfile } from './types';
 import { placeholderImages } from './placeholder-images';
 
 export const user = {
-  name: 'Anna',
+  name: 'Анна',
   email: 'anna.the.artisan@example.com',
   avatar: placeholderImages.find(p => p.id === 'user-avatar-1')?.imageUrl,
-  bio: 'Jewelry designer and metalsmith with a passion for art deco and minimalist aesthetics. I create timeless pieces that tell a story. Based in Moscow, creating for the world.',
-  skills: ['Jewelry Design', 'Metalsmithing', 'Gemstone Setting', 'CAD for Jewelry', 'Wax Carving'],
+  bio: 'Дизайнер ювелирных изделий и ювелир со страстью к ар-деко и минималистичной эстетике. Я создаю вечные произведения, которые рассказывают историю. Нахожусь в Москве, создаю для всего мира.',
+  skills: ['Дизайн ювелирных изделий', 'Работа с металлом', 'Огранка драгоценных камней', 'CAD для ювелиров', 'Резьба по воску'],
 };
 
 export const portfolioItems = [
@@ -22,77 +22,77 @@ export const portfolioItems = [
 
 export const craftspeople: CraftspersonProfile[] = [
   {
-    name: 'Elena Petrova',
-    skills: ['Oil Painting', 'Portraits', 'Landscape Art'],
+    name: 'Елена Петрова',
+    skills: ['Масляная живопись', 'Портреты', 'Пейзажная живопись'],
     portfolio: 'http://example.com/elenapetrova',
     hourlyRate: 75,
-    availability: 'Part-time',
-    styleSpecialties: 'Realism, Impressionism',
+    availability: 'Частичная занятость',
+    styleSpecialties: 'Реализм, Импрессионизм',
     rating: 4.9,
   },
   {
-    name: 'Ivan Morozov',
-    skills: ['Woodworking', 'Custom Furniture', 'Marquetry'],
+    name: 'Иван Морозов',
+    skills: ['Деревообработка', 'Мебель на заказ', 'Маркетри'],
     portfolio: 'http://example.com/ivanmorozov',
     hourlyRate: 90,
-    availability: 'Full-time',
-    styleSpecialties: 'Mid-century Modern, Rustic',
+    availability: 'Полная занятость',
+    styleSpecialties: 'Модерн середины века, Рустик',
     rating: 4.8,
   },
   {
-    name: 'Sofia Kuznetsova',
-    skills: ['Graphic Design', 'Branding', 'UI/UX'],
+    name: 'Софья Кузнецова',
+    skills: ['Графический дизайн', 'Брендинг', 'UI/UX'],
     portfolio: 'http://example.com/sofiakuznetsova',
     hourlyRate: 110,
-    availability: 'Full-time',
-    styleSpecialties: 'Minimalist, Corporate, Swiss Design',
+    availability: 'Полная занятость',
+    styleSpecialties: 'Минимализм, Корпоративный, Швейцарский дизайн',
     rating: 5.0,
   },
   {
-    name: 'Dmitri Volkov',
-    skills: ['Jewelry Making', 'Goldsmithing', 'Engraving'],
+    name: 'Дмитрий Волков',
+    skills: ['Изготовление ювелирных изделий', 'Ювелирное дело', 'Гравировка'],
     portfolio: 'http://example.com/dmitrivolkov',
     hourlyRate: 150,
-    availability: 'By project',
-    styleSpecialties: 'Art Nouveau, Vintage',
+    availability: 'По проекту',
+    styleSpecialties: 'Модерн, Винтаж',
     rating: 4.9,
   },
   {
-    name: 'Maria Lebedeva',
-    skills: ['Copywriting', 'Content Strategy', 'SEO'],
+    name: 'Мария Лебедева',
+    skills: ['Копирайтинг', 'Контент-стратегия', 'SEO'],
     portfolio: 'http://example.com/marialebedeva',
     hourlyRate: 60,
-    availability: 'Full-time',
-    styleSpecialties: 'Tech, E-commerce, Lifestyle',
+    availability: 'Полная занятость',
+    styleSpecialties: 'Технологии, Электронная коммерция, Стиль жизни',
     rating: 4.7,
   },
 ];
 
 export const dashboardStats = [
-    { title: "Revenue", value: "$4,205", change: "+12.5%", description: "vs last month" },
-    { title: "New Clients", value: "18", change: "+20%", description: "vs last month" },
-    { title: "Projects", value: "25", change: "-5%", description: "vs last month" },
-    { title: "Profile Views", value: "1,893", change: "+30.1%", description: "vs last month" },
+    { title: "Выручка", value: "$4,205", change: "+12.5%", description: "к прошлому месяцу" },
+    { title: "Новые клиенты", value: "18", change: "+20%", description: "к прошлому месяцу" },
+    { title: "Проекты", value: "25", change: "-5%", description: "к прошлому месяцу" },
+    { title: "Просмотры профиля", value: "1,893", change: "+30.1%", description: "к прошлому месяцу" },
 ];
 
 export const monthlyRevenue = [
-  { month: "Jan", revenue: 2800 },
-  { month: "Feb", revenue: 3100 },
-  { month: "Mar", revenue: 3500 },
-  { month: "Apr", revenue: 3200 },
-  { month: "May", revenue: 3900 },
-  { month: "Jun", revenue: 4205 },
+  { month: "Янв", revenue: 2800 },
+  { month: "Фев", revenue: 3100 },
+  { month: "Мар", revenue: 3500 },
+  { month: "Апр", revenue: 3200 },
+  { month: "Май", revenue: 3900 },
+  { month: "Июн", revenue: 4205 },
 ];
 
 export const clientSources = [
   { source: "CraftSync", clients: 45, fill: "var(--color-chart-1)" },
-  { source: "Referral", clients: 25, fill: "var(--color-chart-2)" },
-  { source: "Social Media", clients: 20, fill: "var(--color-chart-3)" },
-  { source: "Direct", clients: 10, fill: "var(--color-chart-4)" },
+  { source: "Рефералы", clients: 25, fill: "var(--color-chart-2)" },
+  { source: "Соцсети", clients: 20, fill: "var(--color-chart-3)" },
+  { source: "Прямые", clients: 10, fill: "var(--color-chart-4)" },
 ];
 
 export const upcomingAppointments = [
-    { time: "10:00 AM", title: "Project Briefing - NewCo", duration: "1h" },
-    { time: "01:00 PM", title: "Custom Ring Consultation - J. Smith", duration: "30m" },
-    { time: "03:30 PM", title: "Portfolio Review - Design Weekly", duration: "45m" },
+    { time: "10:00", title: "Брифинг проекта - NewCo", duration: "1ч" },
+    { time: "13:00", title: "Консультация по кольцу - J. Smith", duration: "30м" },
+    { time: "15:30", title: "Обзор портфолио - Design Weekly", duration: "45м" },
 ];

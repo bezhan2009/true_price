@@ -9,12 +9,12 @@ export default function PortfolioPage() {
     <div>
         <div className="flex items-center justify-between mb-6">
             <div>
-                <h1 className="text-2xl font-headline font-bold">Your Portfolio</h1>
-                <p className="text-muted-foreground">A collection of your best work.</p>
+                <h1 className="text-2xl font-headline font-bold">Ваше портфолио</h1>
+                <p className="text-muted-foreground">Коллекция ваших лучших работ.</p>
             </div>
             <Button>
                 <Plus className="mr-2 h-4 w-4" />
-                Add Work
+                Добавить работу
             </Button>
         </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

@@ -59,7 +59,7 @@ const matchClientsWithCraftspeoplePrompt = ai.definePrompt({
     }),
   },
   output: {schema: MatchOutputSchema},
-  prompt: `You are an AI assistant designed to match clients with the best craftspeople for their projects.
+  prompt: `You are an AI assistant designed to match clients with the best craftspeople for their projects. Your response must be in Russian.
 
 Given the following client needs:
 

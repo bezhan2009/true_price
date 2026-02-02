@@ -41,7 +41,7 @@ const prompt = ai.definePrompt({
   name: 'generateProductDescriptionsPrompt',
   input: {schema: GenerateProductDescriptionsInputSchema},
   output: {schema: GenerateProductDescriptionsOutputSchema},
-  prompt: `You are an AI assistant that helps sellers market their products effectively. Based on the product photo, name, and category, generate a compelling description, relevant hashtags, and a social media post to promote the product.
+  prompt: `You are an AI assistant that helps sellers market their products effectively. Your response must be in Russian. Based on the product photo, name, and category, generate a compelling description, relevant hashtags, and a social media post to promote the product.
 
 Product Name: {{{productName}}}
 Product Category: {{{productCategory}}}

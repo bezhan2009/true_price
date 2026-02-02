@@ -22,18 +22,18 @@ import type {
 
 // Content Generation Action
 const contentSchema = z.object({
-  productName: z.string().min(1, "Product name is required."),
-  productCategory: z.string().min(1, "Product category is required."),
+  productName: z.string().min(1, "Название продукта обязательно."),
+  productCategory: z.string().min(1, "Категория продукта обязательна."),
   photo: z
     .instanceof(File)
-    .refine((file) => file.size > 0, "Product photo is required.")
+    .refine((file) => file.size > 0, "Фото продукта обязательно.")
     .refine(
       (file) => file.size < 4 * 1024 * 1024,
-      "Photo must be less than 4MB."
+      "Фото должно быть меньше 4 МБ."
     )
     .refine(
       (file) => ["image/jpeg", "image/png", "image/webp"].includes(file.type),
-      "Only .jpg, .png, and .webp formats are supported."
+      "Поддерживаются только форматы .jpg, .png и .webp."
     ),
 });
 
@@ -55,7 +55,7 @@ export async function generateContentAction(
 
   if (!validatedFields.success) {
     return {
-      error: "Invalid input.",
+      error: "Неверный ввод.",
       fieldErrors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -77,20 +77,20 @@ export async function generateContentAction(
     const result = await generateProductDescriptions(input);
     return { result };
   } catch (e) {
-    const error = e instanceof Error ? e.message : "An unknown error occurred.";
+    const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
     return { error };
   }
 }
 
 // Pricing Recommendation Action
 const pricingSchema = z.object({
-  productDescription: z.string().min(1, "Product description is required."),
-  materialCosts: z.coerce.number().min(0, "Material costs must be positive."),
-  laborHours: z.coerce.number().min(0, "Labor hours must be positive."),
-  marketAnalysis: z.string().min(1, "Market analysis is required."),
+  productDescription: z.string().min(1, "Описание продукта обязательно."),
+  materialCosts: z.coerce.number().min(0, "Стоимость материалов должна быть положительной."),
+  laborHours: z.coerce.number().min(0, "Рабочие часы должны быть положительными."),
+  marketAnalysis: z.string().min(1, "Анализ рынка обязателен."),
   desiredProfitMargin: z.coerce
     .number()
-    .min(0, "Profit margin must be positive."),
+    .min(0, "Маржа прибыли должна быть положительной."),
 });
 
 type PricingState = {
@@ -109,7 +109,7 @@ export async function getPricingRecommendationAction(
 
   if (!validatedFields.success) {
     return {
-      error: "Invalid input.",
+      error: "Неверный ввод.",
       fieldErrors: validatedFields.error.flatten().fieldErrors,
     };
   }
@@ -119,18 +119,18 @@ export async function getPricingRecommendationAction(
     const result = await automatedPricingRecommendations(input);
     return { result };
   } catch (e) {
-    const error = e instanceof Error ? e.message : "An unknown error occurred.";
+    const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
     return { error };
   }
 }
 
 // Client Matching Action
 const clientNeedsSchema = z.object({
-  projectDescription: z.string().min(1, "Project description is required."),
-  desiredSkills: z.string().min(1, "Desired skills are required."),
-  budget: z.coerce.number().min(0, "Budget must be a positive number."),
-  timeline: z.string().min(1, "Timeline is required."),
-  stylePreferences: z.string().min(1, "Style preferences are required."),
+  projectDescription: z.string().min(1, "Описание проекта обязательно."),
+  desiredSkills: z.string().min(1, "Требуемые навыки обязательны."),
+  budget: z.coerce.number().min(0, "Бюджет должен быть положительным числом."),
+  timeline: z.string().min(1, "Сроки обязательны."),
+  stylePreferences: z.string().min(1, "Предпочтения по стилю обязательны."),
 });
 
 type MatchingState = {
@@ -149,7 +149,7 @@ export async function matchClientsAction(
 
     if (!validatedFields.success) {
         return {
-            error: "Invalid input.",
+            error: "Неверный ввод.",
             fieldErrors: validatedFields.error.flatten().fieldErrors,
         }
     }
@@ -162,7 +162,7 @@ export async function matchClientsAction(
         return { result: sortedResult };
 
     } catch (e) {
-        const error = e instanceof Error ? e.message : "An unknown error occurred.";
+        const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
         return { error };
     }
 }

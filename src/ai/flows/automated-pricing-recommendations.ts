@@ -59,7 +59,7 @@ const prompt = ai.definePrompt({
   name: 'automatedPricingRecommendationsPrompt',
   input: {schema: AutomatedPricingRecommendationsInputSchema},
   output: {schema: AutomatedPricingRecommendationsOutputSchema},
-  prompt: `You are an expert pricing strategist for handmade and unique goods. Given the following information about a product, analyze the market, consider material costs, labor hours, and desired profit margin, and suggest optimal pricing and discount strategies to maximize profits.
+  prompt: `You are an expert pricing strategist for handmade and unique goods. Your response must be in Russian. Given the following information about a product, analyze the market, consider material costs, labor hours, and desired profit margin, and suggest optimal pricing and discount strategies to maximize profits.
 
 Product Description: {{{productDescription}}}
 Material Costs: {{{materialCosts}}}

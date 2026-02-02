@@ -32,14 +32,14 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useState } from "react";
 
 const contentSchema = z.object({
-  productName: z.string().min(1, "Product name is required."),
-  productCategory: z.string().min(1, "Product category is required."),
+  productName: z.string().min(1, "Название продукта обязательно."),
+  productCategory: z.string().min(1, "Категория продукта обязательна."),
   photo: z
     .instanceof(File)
-    .refine((file) => file.size > 0, "Product photo is required.")
+    .refine((file) => file.size > 0, "Фото продукта обязательно.")
     .refine(
       (file) => file.size < 4 * 1024 * 1024,
-      "Photo must be less than 4MB."
+      "Фото должно быть меньше 4 МБ."
     ),
 });
 
@@ -83,16 +83,16 @@ export default function ContentGeneratorPage() {
       <div className="md:col-span-4">
         <Card>
           <CardHeader>
-            <CardTitle>Auto-Content Generator</CardTitle>
+            <CardTitle>Авто-генератор контента</CardTitle>
             <CardDescription>
-              Upload a photo and let AI do the writing.
+              Загрузите фото, и ИИ напишет текст.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
               <form action={formAction} className="space-y-4">
                 <div className="space-y-2">
-                  <FormLabel>Product Photo</FormLabel>
+                  <FormLabel>Фото продукта</FormLabel>
                    <div className="relative aspect-video w-full rounded-md border-2 border-dashed border-muted-foreground/50">
                      <Image
                         src={preview || placeholderImage?.imageUrl || ''}
@@ -117,9 +117,9 @@ export default function ContentGeneratorPage() {
                   name="productName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Product Name</FormLabel>
+                      <FormLabel>Название продукта</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Sunrise Arch Earrings" {...field} />
+                        <Input placeholder="например, Серьги 'Восход'" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -130,16 +130,16 @@ export default function ContentGeneratorPage() {
                   name="productCategory"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Product Category</FormLabel>
+                      <FormLabel>Категория продукта</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Jewelry" {...field} />
+                        <Input placeholder="например, Украшения" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
                  <Button type="submit" disabled={formState.isSubmitting} className="w-full">
-                  {formState.isSubmitting ? "Generating..." : "Generate Content"}
+                  {formState.isSubmitting ? "Генерация..." : "Создать контент"}
                   <Bot className="ml-2 h-4 w-4" />
                 </Button>
               </form>
@@ -150,7 +150,7 @@ export default function ContentGeneratorPage() {
       <div className="md:col-span-8 space-y-4">
          {state?.error && (
             <Alert variant="destructive">
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Ошибка</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
             </Alert>
         )}
@@ -161,7 +161,7 @@ export default function ContentGeneratorPage() {
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div className="flex items-center gap-2">
                            <Bot className="h-5 w-5" />
-                           <CardTitle>Generated Description</CardTitle>
+                           <CardTitle>Сгенерированное описание</CardTitle>
                         </div>
                         <Button variant="ghost" size="icon" onClick={() => copyToClipboard(state.result?.description || '')}>
                             <Copy className="h-4 w-4" />
@@ -175,7 +175,7 @@ export default function ContentGeneratorPage() {
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div className="flex items-center gap-2">
                             <Hash className="h-5 w-5" />
-                            <CardTitle>Generated Hashtags</CardTitle>
+                            <CardTitle>Сгенерированные хэштеги</CardTitle>
                         </div>
                         <Button variant="ghost" size="icon" onClick={() => copyToClipboard(state.result?.hashtags || '')}>
                             <Copy className="h-4 w-4" />
@@ -189,7 +189,7 @@ export default function ContentGeneratorPage() {
                     <CardHeader className="flex flex-row items-center justify-between">
                         <div className="flex items-center gap-2">
                             <Share2 className="h-5 w-5" />
-                            <CardTitle>Generated Social Media Post</CardTitle>
+                            <CardTitle>Сгенерированный пост для соцсетей</CardTitle>
                         </div>
                         <Button variant="ghost" size="icon" onClick={() => copyToClipboard(state.result?.socialMediaPost || '')}>
                             <Copy className="h-4 w-4" />
@@ -204,7 +204,7 @@ export default function ContentGeneratorPage() {
             <div className="flex items-center justify-center h-full rounded-lg border border-dashed shadow-sm">
                 <div className="text-center text-muted-foreground">
                     <Bot className="mx-auto h-12 w-12" />
-                    <p className="mt-4">Your generated content will appear here.</p>
+                    <p className="mt-4">Ваш сгенерированный контент появится здесь.</p>
                 </div>
             </div>
         )}

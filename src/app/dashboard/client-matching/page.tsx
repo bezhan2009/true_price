@@ -32,11 +32,11 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 
 const clientNeedsSchema = z.object({
-  projectDescription: z.string().min(10, "Please provide a detailed description."),
-  desiredSkills: z.string().min(3, "Please list at least one skill."),
-  budget: z.coerce.number().min(0, "Budget must be a positive number."),
-  timeline: z.string().min(3, "Please specify a timeline."),
-  stylePreferences: z.string().min(3, "Please describe your style preference."),
+  projectDescription: z.string().min(10, "Пожалуйста, предоставьте подробное описание."),
+  desiredSkills: z.string().min(3, "Пожалуйста, укажите хотя бы один навык."),
+  budget: z.coerce.number().min(0, "Бюджет должен быть положительным числом."),
+  timeline: z.string().min(3, "Пожалуйста, укажите сроки."),
+  stylePreferences: z.string().min(3, "Пожалуйста, опишите ваши предпочтения по стилю."),
 });
 
 type ClientNeedsForm = z.infer<typeof clientNeedsSchema>;
@@ -61,9 +61,9 @@ export default function ClientMatchingPage() {
       <div className="md:col-span-4">
         <Card>
           <CardHeader>
-            <CardTitle>Find a Specialist</CardTitle>
+            <CardTitle>Найти специалиста</CardTitle>
             <CardDescription>
-              Describe your project, and our AI will find the perfect match.
+              Опишите свой проект, и наш ИИ найдет идеального исполнителя.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -74,9 +74,9 @@ export default function ClientMatchingPage() {
                   name="projectDescription"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Project Description</FormLabel>
+                      <FormLabel>Описание проекта</FormLabel>
                       <FormControl>
-                        <Textarea placeholder="e.g., A custom logo for my new coffee brand..." {...field} />
+                        <Textarea placeholder="например, Пользовательский логотип для моего нового кофейного бренда..." {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -87,9 +87,9 @@ export default function ClientMatchingPage() {
                   name="desiredSkills"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Desired Skills</FormLabel>
+                      <FormLabel>Желаемые навыки</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Branding, Illustration" {...field} />
+                        <Input placeholder="например, Брендинг, Иллюстрация" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -100,7 +100,7 @@ export default function ClientMatchingPage() {
                   name="budget"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Budget ($)</FormLabel>
+                      <FormLabel>Бюджет ($)</FormLabel>
                       <FormControl>
                         <Input type="number" {...field} />
                       </FormControl>
@@ -113,9 +113,9 @@ export default function ClientMatchingPage() {
                   name="timeline"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Timeline</FormLabel>
+                      <FormLabel>Сроки</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., 2-4 weeks" {...field} />
+                        <Input placeholder="например, 2-4 недели" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -126,16 +126,16 @@ export default function ClientMatchingPage() {
                   name="stylePreferences"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Style Preferences</FormLabel>
+                      <FormLabel>Предпочтения по стилю</FormLabel>
                       <FormControl>
-                        <Input placeholder="e.g., Minimalist, Vintage" {...field} />
+                        <Input placeholder="например, Минимализм, Винтаж" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
                 />
                 <Button type="submit" disabled={formState.isSubmitting} className="w-full">
-                  {formState.isSubmitting ? "Matching..." : "Find My Match"}
+                  {formState.isSubmitting ? "Подбираем..." : "Найти исполнителя"}
                   <Zap className="ml-2 h-4 w-4" />
                 </Button>
               </form>
@@ -146,15 +146,15 @@ export default function ClientMatchingPage() {
       <div className="md:col-span-8">
         <Card className="min-h-full">
           <CardHeader>
-            <CardTitle>Matched Craftspeople</CardTitle>
+            <CardTitle>Подобранные мастера</CardTitle>
             <CardDescription>
-              Top recommendations based on your project needs.
+              Лучшие рекомендации, основанные на ваших потребностях.
             </CardDescription>
           </CardHeader>
           <CardContent>
             {state?.error && (
               <Alert variant="destructive">
-                <AlertTitle>Error</AlertTitle>
+                <AlertTitle>Ошибка</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
               </Alert>
             )}
@@ -178,10 +178,10 @@ export default function ClientMatchingPage() {
                         <div className="flex-1">
                           <CardTitle>{match.craftspersonName}</CardTitle>
                           <div className="text-sm text-muted-foreground flex items-center gap-2">
-                             <Badge variant="secondary" className="bg-primary/10 text-primary">{match.matchScore}% Match</Badge>
+                             <Badge variant="secondary" className="bg-primary/10 text-primary">Совпадение {match.matchScore}%</Badge>
                           </div>
                         </div>
-                        <Button variant="secondary">View Profile</Button>
+                        <Button variant="secondary">Просмотр профиля</Button>
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm">{match.reason}</p>
@@ -194,10 +194,10 @@ export default function ClientMatchingPage() {
              {!state?.result && !formState.isSubmitting && (
                 <div className="text-center text-muted-foreground py-16">
                     <Users className="mx-auto h-12 w-12" />
-                    <p className="mt-4">Your matched specialists will appear here.</p>
+                    <p className="mt-4">Найденные специалисты появятся здесь.</p>
                 </div>
             )}
-            {formState.isSubmitting && <div className="text-center text-muted-foreground py-16">Finding the best matches for you...</div>}
+            {formState.isSubmitting && <div className="text-center text-muted-foreground py-16">Ищем лучших исполнителей для вас...</div>}
           </CardContent>
         </Card>
       </div>

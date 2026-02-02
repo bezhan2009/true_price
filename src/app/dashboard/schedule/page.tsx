@@ -1,7 +1,10 @@
+"use client";
+
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { upcomingAppointments } from "@/lib/placeholder-data";
+import { ru } from "date-fns/locale/ru";
 
 export default function SchedulePage() {
   return (
@@ -10,6 +13,7 @@ export default function SchedulePage() {
         <Card>
             <CardContent className="p-0 sm:p-2 md:p-4">
                 <Calendar
+                    locale={ru}
                     mode="single"
                     selected={new Date()}
                     className="p-0 [&_td]:w-full [&_td]:h-20 [&_td_>_div]:w-full [&_td_>_div]:h-full [&_td_>_div]:justify-start [&_td_>_div]:items-start"
@@ -20,7 +24,7 @@ export default function SchedulePage() {
       <div className="md:col-span-4 lg:col-span-3">
         <Card>
           <CardHeader>
-            <CardTitle>Upcoming</CardTitle>
+            <CardTitle>Предстоящие</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             {upcomingAppointments.map((apt, index) => (

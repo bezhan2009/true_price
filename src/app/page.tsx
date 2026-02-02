@@ -9,33 +9,33 @@ import { Logo } from "@/components/icons";
 const features = [
   {
     icon: <Bot className="w-8 h-8 text-primary" />,
-    title: "AI-Powered Content Generation",
-    description: "Generate engaging social media posts and product descriptions in seconds.",
+    title: "Создание контента с помощью ИИ",
+    description: "Создавайте привлекательные посты для социальных сетей и описания продуктов за считанные секунды.",
   },
   {
     icon: <DollarSign className="w-8 h-8 text-primary" />,
-    title: "Automated Pricing",
-    description: "Get optimal pricing suggestions based on costs, time, and market demand.",
+    title: "Автоматизированное ценообразование",
+    description: "Получайте оптимальные ценовые предложения, основанные на затратах, времени и рыночном спросе.",
   },
   {
     icon: <Users className="w-8 h-8 text-primary" />,
-    title: "AI Client Matching",
-    description: "Connect with clients who are the perfect fit for your skills and services.",
+    title: "Подбор клиентов с помощью ИИ",
+    description: "Находите клиентов, которые идеально подходят для ваших навыков и услуг.",
   },
   {
     icon: <Palette className="w-8 h-8 text-primary" />,
-    title: "Profile & Portfolio Builder",
-    description: "Create a stunning profile and portfolio that showcases your unique talent.",
+    title: "Создание профиля и портфолио",
+    description: "Создайте потрясающий профиль и портфолио, демонстрирующие ваш уникальный талант.",
   },
   {
     icon: <Sparkles className="w-8 h-8 text-primary" />,
-    title: "AR Product Visualization",
-    description: "Let customers preview your products in their own space with augmented reality.",
+    title: "AR-визуализация продуктов",
+    description: "Позвольте клиентам просматривать ваши товары в своем пространстве с помощью дополненной реальности.",
   },
   {
     icon: <Wand2 className="w-8 h-8 text-primary" />,
-    title: "Integrated Scheduling",
-    description: "Manage appointments and availability seamlessly with calendar integration.",
+    title: "Интегрированное планирование",
+    description: "Управляйте встречами и доступностью без проблем благодаря интеграции с календарем.",
   },
 ];
 
@@ -52,7 +52,7 @@ export default function LandingPage() {
           <span className="text-xl font-headline font-bold">CraftSync AI</span>
         </Link>
         <Button asChild>
-          <Link href="/dashboard">Get Started</Link>
+          <Link href="/dashboard">Начать</Link>
         </Button>
       </header>
 
@@ -64,17 +64,17 @@ export default function LandingPage() {
           />
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
-              Your AI Co-pilot for Creative Business
+              Ваш ИИ-помощник для творческого бизнеса
             </h1>
             <p className="mt-6 text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto">
-              CraftSync is the all-in-one platform that combines social commerce, service marketplace, and an AI business assistant to help you thrive.
+              CraftSync - это универсальная платформа, которая сочетает в себе социальную коммерцию, рынок услуг и бизнес-помощника с ИИ, чтобы помочь вам процветать.
             </p>
             <div className="mt-10 flex justify-center gap-4">
               <Button size="lg" asChild>
-                <Link href="/dashboard">Enter Dashboard</Link>
+                <Link href="/dashboard">Перейти в панель</Link>
               </Button>
               <Button size="lg" variant="outline">
-                Learn More
+                Узнать больше
               </Button>
             </div>
           </div>
@@ -101,9 +101,9 @@ export default function LandingPage() {
         <section className="py-16 md:py-24 bg-primary/5">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-headline font-bold">The Ultimate Toolkit for Creators</h2>
+              <h2 className="text-3xl md:text-4xl font-headline font-bold">Лучший набор инструментов для творцов</h2>
               <p className="mt-4 text-lg text-foreground/70 max-w-2xl mx-auto">
-                From content creation to financial planning, our AI companion "Artemis" has you covered.
+                От создания контента до финансового планирования, наш ИИ-компаньон "Артемида" поможет вам.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -125,12 +125,12 @@ export default function LandingPage() {
         <section className="py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
                 <div className="prose prose-lg">
-                    <h2 className="text-3xl md:text-4xl font-headline font-bold">From Photo to Promotion in a Click</h2>
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold">От фото до продвижения в один клик</h2>
                     <p className="text-foreground/80">
-                        Upload a photo of your work, and our AI will instantly generate compelling descriptions, relevant hashtags, and ready-to-publish social media posts. Spend less time on marketing and more time creating.
+                        Загрузите фотографию своей работы, и наш ИИ мгновенно создаст убедительные описания, релевантные хэштеги и готовые к публикации посты в социальных сетях. Тратьте меньше времени на маркетинг и больше на творчество.
                     </p>
                     <Button asChild className="mt-4">
-                        <Link href="/dashboard/content-generator">Try Content Generator</Link>
+                        <Link href="/dashboard/content-generator">Попробовать генератор контента</Link>
                     </Button>
                 </div>
                  {landingFeatureImage1 && (
@@ -161,12 +161,12 @@ export default function LandingPage() {
                     </div>
                 )}
                 <div className="prose prose-lg md:order-1">
-                    <h2 className="text-3xl md:text-4xl font-headline font-bold">Find Your Perfect Creative Partner</h2>
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold">Найдите своего идеального творческого партнера</h2>
                     <p className="text-foreground/80">
-                        Describe your project, and our AI will match you with the best craftspeople for the job. We analyze skills, style, budget, and timeline to find your ideal collaborator.
+                        Опишите свой проект, и наш ИИ подберет для вас лучших мастеров. Мы анализируем навыки, стиль, бюджет и сроки, чтобы найти вашего идеального соавтора.
                     </p>
                     <Button asChild className="mt-4">
-                        <Link href="/dashboard/client-matching">Find a Specialist</Link>
+                        <Link href="/dashboard/client-matching">Найти специалиста</Link>
                     </Button>
                 </div>
             </div>
@@ -180,7 +180,7 @@ export default function LandingPage() {
             <Logo className="h-7 w-7" />
             <span className="text-lg font-headline font-bold">CraftSync AI</span>
           </div>
-          <p className="mt-4 md:mt-0 text-sm">&copy; {new Date().getFullYear()} CraftSync AI. All rights reserved.</p>
+          <p className="mt-4 md:mt-0 text-sm">&copy; {new Date().getFullYear()} CraftSync AI. Все права защищены.</p>
         </div>
       </footer>
     </div>

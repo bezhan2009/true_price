@@ -35,7 +35,7 @@ const prompt = ai.definePrompt({
   name: 'giftRecommendationsPrompt',
   input: {schema: GiftRecommendationsInputSchema},
   output: {schema: GiftRecommendationsOutputSchema},
-  prompt: `You are a gift recommendation expert. Based on the description of the recipient, provide a list of gift recommendations.
+  prompt: `You are a gift recommendation expert. Your response must be in Russian. Based on the description of the recipient, provide a list of gift recommendations.
 
 Recipient Description: {{{recipientDescription}}}
 
