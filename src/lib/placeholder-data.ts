@@ -5,6 +5,7 @@ export const user = {
   name: 'Анна',
   email: 'anna.the.artisan@example.com',
   avatar: placeholderImages.find(p => p.id === 'user-avatar-1')?.imageUrl,
+  banner: placeholderImages.find(p => p.id === 'profile-banner')?.imageUrl,
   bio: 'Дизайнер ювелирных изделий и ювелир со страстью к ар-деко и минималистичной эстетике. Я создаю вечные произведения, которые рассказывают историю. Нахожусь в Москве, создаю для всего мира.',
   skills: ['Дизайн ювелирных изделий', 'Работа с металлом', 'Огранка драгоценных камней', 'CAD для ювелиров', 'Резьба по воску'],
 };

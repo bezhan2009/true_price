@@ -107,6 +107,12 @@
       "description": "A placeholder image for the content generator.",
       "imageUrl": "https://images.unsplash.com/photo-1661625079424-dc3870671f24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9kdWN0JTIwcGhvdG98ZW58MHx8fHwxNzcwMDE4MDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "product photo"
+    },
+    {
+      "id": "profile-banner",
+      "description": "An abstract background for a user profile banner.",
+      "imageUrl": "https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhYnN0cmFjdCUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzcwMDYxMjUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract background"
     }
   ]
 }
