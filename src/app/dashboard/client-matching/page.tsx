@@ -26,10 +26,13 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Star, Zap, Users } from "lucide-react";
+import { Star, Zap, Users, Loader } from "lucide-react";
 import { placeholderImages } from "@/lib/placeholder-images";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const clientNeedsSchema = z.object({
   projectDescription: z.string().min(10, "Пожалуйста, предоставьте подробное описание."),
@@ -43,6 +46,7 @@ type ClientNeedsForm = z.infer<typeof clientNeedsSchema>;
 
 export default function ClientMatchingPage() {
   const [state, formAction] = useFormState(matchClientsAction, {});
+  const { toast } = useToast();
   const form = useForm<ClientNeedsForm>({
     resolver: zodResolver(clientNeedsSchema),
     defaultValues: {
@@ -55,6 +59,23 @@ export default function ClientMatchingPage() {
   });
 
   const { formState, ...rest } = form;
+
+    useEffect(() => {
+    if (state.result) {
+      toast({
+        title: "Подбор завершен!",
+        description: "Мы нашли несколько отличных специалистов для вашего проекта.",
+      });
+    }
+     if (state.error) {
+      toast({
+        variant: "destructive",
+        title: "Ошибка!",
+        description: state.error,
+      });
+    }
+  }, [state, toast]);
+
 
   return (
     <div className="grid gap-8 md:grid-cols-12">
@@ -136,7 +157,7 @@ export default function ClientMatchingPage() {
                 />
                 <Button type="submit" disabled={formState.isSubmitting} className="w-full">
                   {formState.isSubmitting ? "Подбираем..." : "Найти исполнителя"}
-                  <Zap className="ml-2 h-4 w-4" />
+                  {formState.isSubmitting ? <Loader className="animate-spin" /> : <Zap />}
                 </Button>
               </form>
             </Form>
@@ -152,14 +173,34 @@ export default function ClientMatchingPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {state?.error && (
+            {state?.error && !formState.isSubmitting && (
               <Alert variant="destructive">
                 <AlertTitle>Ошибка</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
               </Alert>
             )}
-            {state?.result && state.result.length > 0 && (
+
+            {formState.isSubmitting ? (
               <div className="space-y-4">
+                {[...Array(3)].map((_, i) => (
+                  <Card key={i}>
+                    <CardHeader className="flex flex-row items-start gap-4">
+                      <Skeleton className="h-20 w-20 rounded-full" />
+                      <div className="flex-1 space-y-2">
+                        <Skeleton className="h-6 w-1/2" />
+                        <Skeleton className="h-5 w-1/4" />
+                      </div>
+                      <Skeleton className="h-10 w-32 rounded-md" />
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                      <Skeleton className="h-4 w-full" />
+                      <Skeleton className="h-4 w-5/6" />
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            ) : state.result && state.result.length > 0 ? (
+               <div className="space-y-4">
                 {state.result.map((match, index) => {
                   const image = placeholderImages.find(p => p.id === `craftsperson-${index + 1}`);
                   return (
@@ -190,14 +231,12 @@ export default function ClientMatchingPage() {
                   )
                 })}
               </div>
-            )}
-             {!state?.result && !formState.isSubmitting && (
+            ) : (
                 <div className="text-center text-muted-foreground py-16">
                     <Users className="mx-auto h-12 w-12" />
                     <p className="mt-4">Найденные специалисты появятся здесь.</p>
                 </div>
             )}
-            {formState.isSubmitting && <div className="text-center text-muted-foreground py-16">Ищем лучших исполнителей для вас...</div>}
           </CardContent>
         </Card>
       </div>

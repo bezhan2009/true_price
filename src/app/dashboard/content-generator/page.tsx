@@ -26,10 +26,12 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Copy, Bot, Upload, Hash, Share2 } from "lucide-react";
+import { Copy, Bot, Upload, Hash, Share2, Loader } from "lucide-react";
 import { placeholderImages } from "@/lib/placeholder-images";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const contentSchema = z.object({
   productName: z.string().min(1, "Название продукта обязательно."),
@@ -48,6 +50,7 @@ type ContentFormValues = z.infer<typeof contentSchema>;
 export default function ContentGeneratorPage() {
   const [state, formAction] = useFormState(generateContentAction, {});
   const [preview, setPreview] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const form = useForm<ContentFormValues>({
     resolver: zodResolver(contentSchema),
@@ -59,6 +62,22 @@ export default function ContentGeneratorPage() {
   });
 
   const { formState, ...rest } = form;
+
+  useEffect(() => {
+    if (state.result) {
+      toast({
+        title: "Контент сгенерирован!",
+        description: "Ваше описание, хэштеги и пост готовы.",
+      });
+    }
+     if (state.error) {
+      toast({
+        variant: "destructive",
+        title: "Ошибка!",
+        description: state.error,
+      });
+    }
+  }, [state, toast]);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -74,6 +93,7 @@ export default function ContentGeneratorPage() {
 
   const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text);
+    toast({ title: "Скопировано!", description: "Текст скопирован в буфер обмена." });
   };
 
   const placeholderImage = placeholderImages.find(p => p.id === 'content-gen-placeholder');
@@ -140,7 +160,7 @@ export default function ContentGeneratorPage() {
                 />
                  <Button type="submit" disabled={formState.isSubmitting} className="w-full">
                   {formState.isSubmitting ? "Генерация..." : "Создать контент"}
-                  <Bot className="ml-2 h-4 w-4" />
+                  {formState.isSubmitting ? <Loader className="animate-spin" /> : <Bot />}
                 </Button>
               </form>
             </Form>
@@ -148,14 +168,47 @@ export default function ContentGeneratorPage() {
         </Card>
       </div>
       <div className="md:col-span-8 space-y-4">
-         {state?.error && (
+         {state?.error && !formState.isSubmitting && (
             <Alert variant="destructive">
                 <AlertTitle>Ошибка</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
             </Alert>
         )}
         
-        {state.result ? (
+        {formState.isSubmitting ? (
+           <div className="space-y-4">
+              <Card>
+                  <CardHeader className="flex flex-row items-center justify-between">
+                      <Skeleton className="h-7 w-2/5" />
+                      <Skeleton className="h-8 w-8" />
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                      <Skeleton className="h-4 w-full" />
+                      <Skeleton className="h-4 w-5/6" />
+                  </CardContent>
+              </Card>
+              <Card>
+                  <CardHeader className="flex flex-row items-center justify-between">
+                      <Skeleton className="h-7 w-2/5" />
+                      <Skeleton className="h-8 w-8" />
+                  </CardHeader>
+                  <CardContent>
+                      <Skeleton className="h-4 w-2/3" />
+                  </CardContent>
+              </Card>
+              <Card>
+                  <CardHeader className="flex flex-row items-center justify-between">
+                       <Skeleton className="h-7 w-2/5" />
+                       <Skeleton className="h-8 w-8" />
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                       <Skeleton className="h-4 w-full" />
+                       <Skeleton className="h-4 w-full" />
+                       <Skeleton className="h-4 w-4/5" />
+                  </CardContent>
+              </Card>
+            </div>
+        ) : state.result ? (
             <>
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between">

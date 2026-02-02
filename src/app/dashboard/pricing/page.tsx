@@ -25,6 +25,9 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { DollarSign, Percent, Tag, Lightbulb, Loader } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const pricingSchema = z.object({
   productDescription: z.string().min(10, "Пожалуйста, предоставьте подробное описание."),
@@ -38,6 +41,7 @@ type PricingFormValues = z.infer<typeof pricingSchema>;
 
 export default function PricingPage() {
   const [state, formAction] = useFormState(getPricingRecommendationAction, {});
+  const { toast } = useToast();
 
   const form = useForm<PricingFormValues>({
     resolver: zodResolver(pricingSchema),
@@ -51,6 +55,22 @@ export default function PricingPage() {
   });
   
   const { formState, ...rest } = form;
+
+  useEffect(() => {
+    if (state.result) {
+      toast({
+        title: "Рекомендация готова!",
+        description: "Мы рассчитали оптимальную цену для вашего продукта.",
+      });
+    }
+    if (state.error) {
+      toast({
+        variant: "destructive",
+        title: "Ошибка!",
+        description: state.error,
+      });
+    }
+  }, [state, toast]);
 
   return (
     <div className="grid gap-8 md:grid-cols-12">
@@ -134,7 +154,7 @@ export default function PricingPage() {
                 </div>
                 <Button type="submit" disabled={formState.isSubmitting} className="w-full">
                     {formState.isSubmitting ? "Расчет..." : "Получить рекомендацию"}
-                    <DollarSign className="ml-2 h-4 w-4" />
+                    {formState.isSubmitting ? <Loader className="animate-spin" /> : <DollarSign />}
                 </Button>
               </form>
             </Form>
@@ -142,7 +162,7 @@ export default function PricingPage() {
         </Card>
       </div>
       <div className="md:col-span-7 space-y-4">
-         {state?.error && (
+         {state?.error && !formState.isSubmitting && (
             <Alert variant="destructive">
                 <AlertTitle>Ошибка</AlertTitle>
                 <AlertDescription>{state.error}</AlertDescription>
@@ -150,11 +170,34 @@ export default function PricingPage() {
         )}
         
         {formState.isSubmitting ? (
-             <div className="flex items-center justify-center h-full rounded-lg border border-dashed shadow-sm">
-                <div className="text-center text-muted-foreground">
-                    <Loader className="mx-auto h-12 w-12 animate-spin" />
-                    <p className="mt-4">Рассчитываем лучшую цену для вас...</p>
-                </div>
+             <div className="space-y-4">
+                <Card className="bg-primary/5 border-primary/20">
+                    <CardHeader>
+                        <Skeleton className="h-8 w-3/5" />
+                    </CardHeader>
+                    <CardContent>
+                        <Skeleton className="h-14 w-2/5" />
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                         <Skeleton className="h-7 w-2/5" />
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-4/6" />
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader>
+                        <Skeleton className="h-7 w-2/5" />
+                    </CardHeader>
+                    <CardContent className="space-y-2">
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-5/6" />
+                    </CardContent>
+                </Card>
             </div>
         ) : state.result ? (
             <>
