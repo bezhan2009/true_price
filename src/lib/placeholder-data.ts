@@ -97,3 +97,36 @@ export const upcomingAppointments = [
     { time: "13:00", title: "Консультация по кольцу - J. Smith", duration: "30м" },
     { time: "15:30", title: "Обзор портфолио - Design Weekly", duration: "45м" },
 ];
+
+export const recentActivities = [
+  {
+    type: "new_client",
+    description: "Подобран новый клиент: Vintage Vibes Inc.",
+    time: "5 минут назад",
+  },
+  {
+    type: "new_sale",
+    description: "Продано 'Ожерелье Ар-деко'",
+    time: "1 час назад",
+  },
+  {
+    type: "new_review",
+    description: "Вы получили новый 5-звездочный отзыв!",
+    time: "3 часа назад",
+  },
+  {
+    type: "new_message",
+    description: "Новое сообщение от Ивана Морозова",
+    time: "вчера",
+  },
+];
+
+export const profileViews = [
+    { date: "24/06", views: 150 },
+    { date: "25/06", views: 180 },
+    { date: "26/06", views: 170 },
+    { date: "27/06", views: 210 },
+    { date: "28/06", views: 250 },
+    { date: "29/06", views: 230 },
+    { date: "30/06", views: 280 },
+];

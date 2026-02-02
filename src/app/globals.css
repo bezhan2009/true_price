@@ -41,40 +41,39 @@
     --sidebar-ring: 174 100% 29%;
   }
   .dark {
-    /* Keeping dark theme, but adjusting to the new palette */
-    --background: 262 10% 10%;
+    --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
-    --card: 262 10% 12%;
+    --card: 240 4% 10%;
     --card-foreground: 0 0% 98%;
-    --popover: 262 10% 10%;
+    --popover: 240 4% 10%;
     --popover-foreground: 0 0% 98%;
-    --primary: 262 62% 57%; /* Lighter violet */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 262 10% 20%;
+    --primary: 262 80% 60%;
+    --primary-foreground: 262 47% 11%;
+    --secondary: 240 4% 15%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 262 10% 20%;
+    --muted: 240 4% 15%;
     --muted-foreground: 0 0% 63.9%;
-    --accent: 262 10% 20%;
-    --accent-foreground: 262 62% 57%;
+    --accent: 240 4% 15%;
+    --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 262 10% 20%;
-    --input: 262 10% 20%;
-    --ring: 262 62% 57%;
-    --chart-1: 262 62% 57%;
+    --border: 240 4% 15%;
+    --input: 240 4% 15%;
+    --ring: 262 80% 60%;
+    --chart-1: 262 80% 60%;
     --chart-2: 174 90% 39%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
 
     /* Dark sidebar colors */
-    --sidebar-background: 262 10% 10%;
+    --sidebar-background: 240 10% 3.9%;
     --sidebar-foreground: 0 0% 98%;
     --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 262 62% 57%;
-    --sidebar-accent: 262 10% 20%;
+    --sidebar-primary-foreground: 262 80% 60%;
+    --sidebar-accent: 240 4% 15%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 262 10% 20%;
+    --sidebar-border: 240 4% 15%;
     --sidebar-ring: 174 90% 39%;
   }
 }
