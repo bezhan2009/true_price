@@ -1,8 +1,7 @@
 import { ai } from '@/ai/genkit';
 import { CoreMessage, StreamingTextResponse } from 'ai';
 
-// Force the route to be dynamic and use the nodejs runtime
-export const dynamic = 'force-dynamic';
+// Force the route to use the nodejs runtime, which is required by Genkit
 export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
