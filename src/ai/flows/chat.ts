@@ -10,7 +10,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {Message} from 'genkit/model';
 
 const ChatMessageSchema = z.object({
   role: z.enum(['user', 'model']),
@@ -39,11 +38,9 @@ const chatFlow = ai.defineFlow(
     outputSchema: ChatOutputSchema,
   },
   async (input) => {
-    const history = input.history.map((msg) => new Message(msg.role, msg.content));
-
     const { text } = await ai.generate({
       system: 'You are Artemis, an AI assistant for creative entrepreneurs. You are helpful, friendly, and knowledgeable about crafts, marketing, and business. Your responses must be in Russian. You can discuss and give advice on topics like product descriptions, pricing strategies, and finding clients.',
-      history: history,
+      history: input.history,
       prompt: input.message,
     });
 
