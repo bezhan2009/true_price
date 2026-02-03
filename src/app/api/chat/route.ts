@@ -1,5 +1,3 @@
-'use server';
-
 import {ai} from '@/ai/genkit';
 import {CoreMessage, StreamingTextResponse} from 'ai';
 import {Readable} from 'stream';
