@@ -18,7 +18,9 @@ import type {
   ContentGenerationResult,
   PricingResult,
   ClientMatchingResult,
+  ChatResult,
 } from "@/lib/types";
+import { chat, type ChatInput } from "@/ai/flows/chat";
 
 // Content Generation Action
 const contentSchema = z.object({
@@ -165,4 +167,56 @@ export async function matchClientsAction(
         const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
         return { error };
     }
+}
+
+// Chat Action
+const chatSchema = z.object({
+  message: z.string().min(1, "Сообщение не может быть пустым."),
+  history: z.string().transform((str, ctx) => {
+    try {
+      if (str === "") return [];
+      return JSON.parse(str);
+    } catch (e) {
+      ctx.addIssue({ code: "custom", message: "Invalid JSON" });
+      return z.NEVER;
+    }
+  }),
+});
+
+type ChatState = {
+  result?: ChatResult;
+  error?: string;
+  fieldErrors?: { [key: string]: string[] };
+};
+
+export async function chatAction(
+  prevState: ChatState,
+  formData: FormData
+): Promise<ChatState> {
+  const validatedFields = chatSchema.safeParse({
+    message: formData.get("message"),
+    history: formData.get("history"),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      error: "Неверный ввод.",
+      fieldErrors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  const { message, history } = validatedFields.data;
+
+  try {
+    const input: ChatInput = {
+      message,
+      history,
+    };
+
+    const result = await chat(input);
+    return { result };
+  } catch (e) {
+    const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
+    return { error };
+  }
 }

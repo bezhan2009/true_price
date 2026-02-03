@@ -9,14 +9,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-  Bot,
   Calendar,
   Clapperboard,
-  DollarSign,
   LayoutGrid,
   Palette,
   Scan,
-  Users,
+  MessageCircle,
   MoreHorizontal,
 } from "lucide-react";
 import type { NavItem } from "@/lib/types";
@@ -25,11 +23,9 @@ import { Button } from "./ui/button";
 
 export const navItems: NavItem[] = [
   { title: "Панель", href: "/dashboard", icon: LayoutGrid },
+  { title: "AI Чат", href: "/dashboard/ai-chat", icon: MessageCircle },
   { title: "Профиль", href: "/dashboard/profile", icon: Palette },
   { title: "Портфолио", href: "/dashboard/portfolio", icon: Clapperboard },
-  { title: "Генератор", href: "/dashboard/content-generator", icon: Bot },
-  { title: "Цены", href: "/dashboard/pricing", icon: DollarSign },
-  { title: "Клиенты", href: "/dashboard/client-matching", icon: Users },
   { title: "Расписание", href: "/dashboard/schedule", icon: Calendar },
   { title: "AR-просмотр", href: "/dashboard/ar-preview", icon: Scan },
 ];
@@ -60,30 +56,32 @@ export function DashboardNav() {
         </Button>
       ))}
 
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            className="h-auto rounded-md text-sm font-medium text-muted-foreground px-3 py-2"
-          >
-            <MoreHorizontal className="h-5 w-5 mr-2" />
-            Еще
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start">
-          {hiddenItems.map((item) => (
-            <DropdownMenuItem key={item.title} asChild>
-              <Link
-                href={item.href}
-                className={cn("w-full", pathname === item.href && "text-primary")}
-              >
-                <item.icon className="mr-2 h-4 w-4" />
-                {item.title}
-              </Link>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {hiddenItems.length > 0 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              className="h-auto rounded-md text-sm font-medium text-muted-foreground px-3 py-2"
+            >
+              <MoreHorizontal className="h-5 w-5 mr-2" />
+              Еще
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start">
+            {hiddenItems.map((item) => (
+              <DropdownMenuItem key={item.title} asChild>
+                <Link
+                  href={item.href}
+                  className={cn("w-full", pathname === item.href && "text-primary")}
+                >
+                  <item.icon className="mr-2 h-4 w-4" />
+                  {item.title}
+                </Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </nav>
   );
 }
