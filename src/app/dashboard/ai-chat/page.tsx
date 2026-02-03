@@ -45,7 +45,7 @@ export default function AiChatPage() {
 
   return (
     <div className="h-full flex flex-col">
-      <Card className="flex-1 flex flex-col hover:shadow-none">
+      <Card className="flex-1 flex flex-col">
         <CardHeader className="flex flex-row items-center gap-4">
             <Bot className="h-8 w-8 text-primary" />
             <div>
@@ -98,29 +98,34 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
         <div className="p-4 border-t">
-          <form onSubmit={handleSubmit} className="flex items-center gap-2">
-            <Textarea
-              ref={textareaRef}
-              value={input}
-              onChange={handleInputChange}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                   if (textareaRef.current?.form) {
-                    textareaRef.current.form.requestSubmit();
-                  }
-                }
-              }}
-              placeholder="Спросите что-нибудь... (Shift + Enter для новой строки)"
-              autoComplete="off"
-              disabled={isLoading}
-              rows={1}
-              className="resize-none min-h-[48px] max-h-48 py-3 focus-visible:ring-primary/50 focus-visible:border-primary transition-all duration-300"
-            />
-            <Button type="submit" size="icon" disabled={isLoading || !input}>
-              <Send className="h-4 w-4" />
-            </Button>
-          </form>
+            <form onSubmit={handleSubmit} className="relative w-full">
+                <Textarea
+                    ref={textareaRef}
+                    value={input}
+                    onChange={handleInputChange}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault();
+                        if (textareaRef.current?.form) {
+                            textareaRef.current.form.requestSubmit();
+                        }
+                        }
+                    }}
+                    placeholder="Спросите что-нибудь..."
+                    autoComplete="off"
+                    disabled={isLoading}
+                    rows={1}
+                    className="resize-none overflow-y-auto block w-full rounded-full bg-background border border-input py-3 pl-4 pr-16 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-300 max-h-48"
+                />
+                <Button 
+                    type="submit" 
+                    size="icon" 
+                    disabled={isLoading || !input}
+                    className="absolute right-1.5 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full"
+                >
+                    <Send className="h-4 w-4" />
+                </Button>
+            </form>
         </div>
       </Card>
     </div>

@@ -2,6 +2,8 @@ import { ai } from '@/ai/genkit';
 import { CoreMessage, StreamingTextResponse } from 'ai';
 import { NextRequest } from 'next/server';
 
+export const runtime = 'nodejs';
+
 export async function POST(req: NextRequest) {
   try {
     const { messages }: { messages: CoreMessage[] } = await req.json();
