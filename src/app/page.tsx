@@ -62,7 +62,7 @@ export default function LandingPage() {
             aria-hidden="true"
             className="absolute inset-0 top-0 h-full w-full bg-primary/10 [mask-image:radial-gradient(100%_100%_at_top,white,transparent)]"
           />
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
               Ваш ИИ-помощник для творческого бизнеса
             </h1>
