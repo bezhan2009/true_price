@@ -2,8 +2,7 @@
 
 import {ai} from '@/ai/genkit';
 import {CoreMessage, StreamingTextResponse} from 'ai';
-
-export const dynamic = 'force-dynamic';
+import {Readable} from 'stream';
 
 export async function POST(req: Request) {
   const {messages}: {messages: CoreMessage[]} = await req.json();
