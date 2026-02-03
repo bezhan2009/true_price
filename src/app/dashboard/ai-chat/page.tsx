@@ -3,7 +3,7 @@
 import { useFormState } from "react-dom";
 import { chatAction } from "@/app/dashboard/actions";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Bot, User, Send, Loader } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -27,8 +27,11 @@ export default function AiChatPage() {
       content: [{ text: "Привет! Я Артемида, ваш ИИ-помощник. Чем могу помочь сегодня?" }],
     },
   ]);
-  const { register, handleSubmit, reset, formState } = useForm<{ message: string }>();
+  const form = useForm<{ message: string }>();
+  const { register, handleSubmit, reset, formState, watch } = form;
   const messagesEndRef = useRef<null | HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const message = watch("message");
   
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -59,6 +62,14 @@ export default function AiChatPage() {
     }
   }, [state, toast]);
 
+  useEffect(() => {
+    if (textareaRef.current) {
+        textareaRef.current.style.height = "auto";
+        textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+    }
+  }, [message]);
+
+
   const onSubmit = (data: { message: string }) => {
     if (!data.message.trim()) return;
 
@@ -74,8 +85,10 @@ export default function AiChatPage() {
     formData.append("history", JSON.stringify(historyForApi));
 
     formAction(formData);
-    reset();
+    reset({ message: "" });
   };
+  
+  const { ref: formRef, ...rest } = register("message");
 
   return (
     <div className="h-full flex flex-col">
@@ -133,11 +146,24 @@ export default function AiChatPage() {
         </CardContent>
         <div className="p-4 border-t">
           <form onSubmit={handleSubmit(onSubmit)} className="flex items-center gap-2">
-            <Input
-              {...register("message")}
-              placeholder="Спросите что-нибудь..."
+            <Textarea
+              {...rest}
+              ref={(e) => {
+                formRef(e)
+                // @ts-ignore
+                textareaRef.current = e
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault()
+                  handleSubmit(onSubmit)()
+                }
+              }}
+              placeholder="Спросите что-нибудь... (Shift + Enter для новой строки)"
               autoComplete="off"
               disabled={formState.isSubmitting}
+              rows={1}
+              className="resize-none min-h-[40px] max-h-40"
             />
             <Button type="submit" size="icon" disabled={formState.isSubmitting}>
               <Send className="h-4 w-4" />
