@@ -1,69 +1,16 @@
-'use server';
-
-import {ai} from '@/ai/genkit';
 import {NextResponse} from 'next/server';
+
+// This route is deprecated and should not be used.
+// It is kept here to prevent build errors from stale references.
+// It will be removed in a future update.
 
 export const runtime = 'nodejs';
 
-type Message = {
-  role: 'user' | 'assistant' | 'system';
-  content: string;
-  id?: string;
-};
-
-export async function POST(req: Request) {
-  try {
-    const {messages}: {messages: Message[]} = await req.json();
-
-    const history = messages.slice(0, -1).map(m => ({
-      role: m.role === 'user' ? ('user' as const) : ('model' as const),
-      content: [{text: m.content as string}],
-    }));
-
-    const lastMessage = messages[messages.length - 1];
-
-    const {stream} = await ai.generateStream({
-      system:
-        'You are Artemis, an AI assistant for creative entrepreneurs. You are helpful, friendly, and knowledgeable about crafts, marketing, and business. Your responses must be in Russian. You can discuss and give advice on topics like product descriptions, pricing strategies, and finding clients.',
-      history: history,
-      prompt: lastMessage.content as string,
-    });
-
-    const readableStream = new ReadableStream({
-      async start(controller) {
-        try {
-          for await (const chunk of stream) {
-            const text = chunk.text;
-            if (text) {
-              controller.enqueue(new TextEncoder().encode(text));
-            }
-          }
-          controller.close();
-        } catch (error) {
-          console.error('Stream error:', error);
-          controller.error(error);
-        }
-      },
-    });
-
-    return new NextResponse(readableStream, {
-      headers: {
-        'Content-Type': 'text/plain; charset=utf-8',
-      },
-    });
-  } catch (error) {
-    console.error('API route error:', error);
-    return new NextResponse(
-      JSON.stringify({
-        error: 'Failed to process request',
-        details: error instanceof Error ? error.message : 'Unknown error',
-      }),
-      {
-        status: 500,
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      }
-    );
-  }
+export async function POST(_req: Request) {
+  return NextResponse.json(
+    {
+      error: 'This API endpoint is deprecated. Please use /api/flow/chat instead.',
+    },
+    {status: 410} // 410 Gone
+  );
 }

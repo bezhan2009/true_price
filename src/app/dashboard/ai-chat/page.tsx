@@ -15,6 +15,7 @@ import { useToast } from "@/hooks/use-toast";
 export default function AiChatPage() {
     const { toast } = useToast();
     const { messages, input, handleInputChange, handleSubmit, isLoading, error } = useChat({
+      api: "/api/flow/chat",
       initialMessages: [
         { id: 'initial-1', role: 'assistant', content: 'Привет! Я Артемида, ваш ИИ-помощник. Чем могу помочь сегодня?' }
       ],
@@ -39,9 +40,23 @@ export default function AiChatPage() {
   useEffect(() => {
     if (textareaRef.current) {
         textareaRef.current.style.height = "auto";
-        textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
+        const scrollHeight = textareaRef.current.scrollHeight;
+        const maxHeight = 200; // Corresponds to max-h-48 (12rem)
+        if (scrollHeight > maxHeight) {
+            textareaRef.current.style.height = `${maxHeight}px`;
+            textareaRef.current.style.overflowY = "auto";
+        } else {
+            textareaRef.current.style.height = `${scrollHeight}px`;
+            textareaRef.current.style.overflowY = "hidden";
+        }
     }
   }, [input]);
+
+  const onFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!input || isLoading) return;
+    handleSubmit(e);
+  };
 
   return (
     <div className="h-full flex flex-col">
@@ -98,24 +113,26 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
         <div className="p-4 border-t">
-            <form onSubmit={handleSubmit} className="relative w-full">
+            <form onSubmit={onFormSubmit} className="relative flex w-full items-center rounded-full bg-background border border-input focus-within:ring-2 focus-within:ring-primary transition-all duration-300">
                 <Textarea
                     ref={textareaRef}
                     value={input}
                     onChange={handleInputChange}
                     onKeyDown={(e) => {
                         if (e.key === 'Enter' && !e.shiftKey) {
-                        e.preventDefault();
-                        if (textareaRef.current?.form) {
-                            textareaRef.current.form.requestSubmit();
-                        }
+                            e.preventDefault();
+                            if (textareaRef.current?.form) {
+                                // Trigger form submission
+                                const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
+                                textareaRef.current.form.dispatchEvent(submitEvent);
+                            }
                         }
                     }}
                     placeholder="Спросите что-нибудь..."
                     autoComplete="off"
                     disabled={isLoading}
                     rows={1}
-                    className="resize-none overflow-y-auto block w-full rounded-full bg-background border border-input py-3 pl-4 pr-16 shadow-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all duration-300 max-h-48"
+                    className="resize-none overflow-y-hidden w-full bg-transparent border-0 shadow-none py-3 pl-4 pr-16 focus:outline-none focus:ring-0 max-h-48"
                 />
                 <Button 
                     type="submit" 
