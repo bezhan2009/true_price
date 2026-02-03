@@ -1,7 +1,7 @@
 import { ai } from '@/ai/genkit';
-import { CoreMessage, StreamingTextResponse } from 'ai';
+import { CoreMessage } from 'ai';
 
-// Force the route to use the nodejs runtime, which is required by Genkit
+// Force the route to use the nodejs runtime, which is required by Genkit.
 export const runtime = 'nodejs';
 
 export async function POST(req: Request) {
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     const lastMessage = messages[messages.length - 1];
 
     // Get the stream from the AI
-    const { stream } = ai.generateStream({
+    const { stream } = await ai.generateStream({
       system:
         'You are Artemis, an AI assistant for creative entrepreneurs. You are helpful, friendly, and knowledgeable about crafts, marketing, and business. Your responses must be in Russian. You can discuss and give advice on topics like product descriptions, pricing strategies, and finding clients.',
       history: history,
@@ -41,8 +41,12 @@ export async function POST(req: Request) {
       },
     });
 
-    // Return the streaming response
-    return new StreamingTextResponse(readableStream);
+    // Return the streaming response using the standard Response object
+    return new Response(readableStream, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+      },
+    });
 
   } catch (error) {
     console.error('API route error:', error);
