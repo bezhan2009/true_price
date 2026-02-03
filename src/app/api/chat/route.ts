@@ -1,10 +1,11 @@
 import { ai } from '@/ai/genkit';
 import { CoreMessage, StreamingTextResponse } from 'ai';
-import { NextRequest } from 'next/server';
 
+// Force the route to be dynamic and use the nodejs runtime
+export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
   try {
     const { messages }: { messages: CoreMessage[] } = await req.json();
 
@@ -15,13 +16,15 @@ export async function POST(req: NextRequest) {
 
     const lastMessage = messages[messages.length - 1];
 
+    // Get the stream from the AI
     const { stream } = ai.generateStream({
       system:
         'You are Artemis, an AI assistant for creative entrepreneurs. You are helpful, friendly, and knowledgeable about crafts, marketing, and business. Your responses must be in Russian. You can discuss and give advice on topics like product descriptions, pricing strategies, and finding clients.',
       history: history,
       prompt: lastMessage.content as string,
     });
-
+    
+    // Create a readable stream to pipe the AI's response
     const readableStream = new ReadableStream({
       async start(controller) {
         try {
@@ -39,7 +42,9 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    // Return the streaming response
     return new StreamingTextResponse(readableStream);
+
   } catch (error) {
     console.error('API route error:', error);
     return new Response(
