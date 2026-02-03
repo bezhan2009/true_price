@@ -1,29 +1,34 @@
-import { ai } from '@/ai/genkit';
-import { CoreMessage } from 'ai';
+'use server';
 
-// Force the route to use the nodejs runtime, which is required by Genkit.
+import {ai} from '@/ai/genkit';
+import {NextResponse} from 'next/server';
+
 export const runtime = 'nodejs';
+
+type Message = {
+  role: 'user' | 'assistant' | 'system';
+  content: string;
+  id?: string;
+};
 
 export async function POST(req: Request) {
   try {
-    const { messages }: { messages: CoreMessage[] } = await req.json();
+    const {messages}: {messages: Message[]} = await req.json();
 
     const history = messages.slice(0, -1).map(m => ({
       role: m.role === 'user' ? ('user' as const) : ('model' as const),
-      content: [{ text: m.content as string }],
+      content: [{text: m.content as string}],
     }));
 
     const lastMessage = messages[messages.length - 1];
 
-    // Get the stream from the AI
-    const { stream } = await ai.generateStream({
+    const {stream} = await ai.generateStream({
       system:
         'You are Artemis, an AI assistant for creative entrepreneurs. You are helpful, friendly, and knowledgeable about crafts, marketing, and business. Your responses must be in Russian. You can discuss and give advice on topics like product descriptions, pricing strategies, and finding clients.',
       history: history,
       prompt: lastMessage.content as string,
     });
-    
-    // Create a readable stream to pipe the AI's response
+
     const readableStream = new ReadableStream({
       async start(controller) {
         try {
@@ -41,19 +46,17 @@ export async function POST(req: Request) {
       },
     });
 
-    // Return the streaming response using the standard Response object
-    return new Response(readableStream, {
+    return new NextResponse(readableStream, {
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
       },
     });
-
   } catch (error) {
     console.error('API route error:', error);
-    return new Response(
-      JSON.stringify({ 
+    return new NextResponse(
+      JSON.stringify({
         error: 'Failed to process request',
-        details: error instanceof Error ? error.message : 'Unknown error'
+        details: error instanceof Error ? error.message : 'Unknown error',
       }),
       {
         status: 500,
