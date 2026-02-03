@@ -1,6 +1,7 @@
 import {ai} from '@/ai/genkit';
 import {CoreMessage, StreamingTextResponse} from 'ai';
-import {Readable} from 'stream';
+
+export const runtime = 'edge';
 
 export async function POST(req: Request) {
   const {messages}: {messages: CoreMessage[]} = await req.json();
