@@ -11,7 +11,6 @@ import { user as currentUser } from "@/lib/placeholder-data";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
-
 export default function AiChatPage() {
     const { toast } = useToast();
     const { messages, input, handleInputChange, handleSubmit, isLoading, error } = useChat({
@@ -41,7 +40,7 @@ export default function AiChatPage() {
     if (textareaRef.current) {
         textareaRef.current.style.height = "auto";
         const scrollHeight = textareaRef.current.scrollHeight;
-        const maxHeight = 200; // Corresponds to max-h-48 (12rem)
+        const maxHeight = 200;
         if (scrollHeight > maxHeight) {
             textareaRef.current.style.height = `${maxHeight}px`;
             textareaRef.current.style.overflowY = "auto";
@@ -60,15 +59,17 @@ export default function AiChatPage() {
 
   return (
     <div className="h-full flex flex-col">
-      <Card className="flex-1 flex flex-col">
-        <CardHeader className="flex flex-row items-center gap-4">
-            <Bot className="h-8 w-8 text-primary" />
+      <Card className="flex-1 flex flex-col border-none shadow-none bg-transparent">
+        <CardHeader className="flex flex-row items-center gap-4 px-0">
+            <div className="bg-primary/10 p-2 rounded-full">
+                <Bot className="h-6 w-6 text-primary" />
+            </div>
             <div>
-                <CardTitle>Чат с ИИ-помощником "Артемида"</CardTitle>
-                <CardDescription>Задайте любой вопрос о вашем творческом бизнесе.</CardDescription>
+                <CardTitle className="text-xl">Чат с Артемидой</CardTitle>
+                <CardDescription>Ваш персональный бизнес-консультант</CardDescription>
             </div>
         </CardHeader>
-        <CardContent className="flex-1 overflow-y-auto p-4 space-y-4">
+        <CardContent className="flex-1 overflow-y-auto p-0 space-y-6 pb-4">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -78,42 +79,45 @@ export default function AiChatPage() {
               )}
             >
               {msg.role === "assistant" && (
-                <Avatar>
-                  <AvatarFallback><Bot /></AvatarFallback>
+                <Avatar className="h-8 w-8 mt-1 border">
+                  <AvatarFallback className="bg-primary/10 text-primary"><Bot className="h-4 w-4" /></AvatarFallback>
                 </Avatar>
               )}
               <div
                 className={cn(
-                  "max-w-lg rounded-lg px-4 py-2",
+                  "max-w-[85%] sm:max-w-lg rounded-2xl px-4 py-3 text-sm shadow-sm",
                   msg.role === "user"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted"
+                    ? "bg-primary text-primary-foreground rounded-tr-none"
+                    : "bg-card border rounded-tl-none"
                 )}
               >
-                <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+                <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
               </div>
                {msg.role === "user" && (
-                <Avatar>
+                <Avatar className="h-8 w-8 mt-1 border">
                   <AvatarImage src={currentUser.avatar} />
-                  <AvatarFallback><User /></AvatarFallback>
+                  <AvatarFallback className="bg-muted text-muted-foreground"><User className="h-4 w-4" /></AvatarFallback>
                 </Avatar>
               )}
             </div>
           ))}
           {isLoading && messages[messages.length - 1]?.role === 'user' && (
              <div className="flex items-start gap-3 justify-start">
-                <Avatar>
-                  <AvatarFallback><Bot /></AvatarFallback>
+                <Avatar className="h-8 w-8 mt-1 border">
+                  <AvatarFallback className="bg-primary/10 text-primary"><Bot className="h-4 w-4" /></AvatarFallback>
                 </Avatar>
-                <div className="bg-muted rounded-lg px-4 py-3 flex items-center">
-                    <Loader className="h-5 w-5 animate-spin" />
+                <div className="bg-card border rounded-2xl rounded-tl-none px-4 py-3 flex items-center shadow-sm">
+                    <Loader className="h-4 w-4 animate-spin text-primary" />
                 </div>
             </div>
           )}
           <div ref={messagesEndRef} />
         </CardContent>
-        <div className="p-4 border-t">
-            <form onSubmit={onFormSubmit} className="relative flex w-full items-center rounded-full bg-background border border-input focus-within:ring-2 focus-within:ring-primary transition-all duration-300">
+        <div className="pt-4 mt-auto">
+            <form 
+              onSubmit={onFormSubmit} 
+              className="relative flex items-end w-full rounded-[28px] bg-card border border-input focus-within:ring-2 focus-within:ring-primary focus-within:border-transparent transition-all duration-300 shadow-sm pr-1.5 pb-1.5"
+            >
                 <Textarea
                     ref={textareaRef}
                     value={input}
@@ -122,27 +126,29 @@ export default function AiChatPage() {
                         if (e.key === 'Enter' && !e.shiftKey) {
                             e.preventDefault();
                             if (textareaRef.current?.form) {
-                                // Trigger form submission
                                 const submitEvent = new Event('submit', { bubbles: true, cancelable: true });
                                 textareaRef.current.form.dispatchEvent(submitEvent);
                             }
                         }
                     }}
-                    placeholder="Спросите что-нибудь..."
+                    placeholder="Напишите Артемиде..."
                     autoComplete="off"
                     disabled={isLoading}
                     rows={1}
-                    className="resize-none overflow-y-hidden w-full bg-transparent border-0 shadow-none py-3 pl-4 pr-16 focus:outline-none focus:ring-0 max-h-48"
+                    className="resize-none min-h-[52px] w-full bg-transparent border-0 shadow-none py-[14px] pl-5 pr-14 focus:outline-none focus:ring-0 max-h-48 text-base leading-tight"
                 />
                 <Button 
                     type="submit" 
                     size="icon" 
                     disabled={isLoading || !input}
-                    className="absolute right-1.5 top-1/2 h-10 w-10 -translate-y-1/2 rounded-full"
+                    className="h-10 w-10 shrink-0 rounded-full mb-0.5 shadow-md"
                 >
                     <Send className="h-4 w-4" />
                 </Button>
             </form>
+            <p className="text-[10px] text-center text-muted-foreground mt-2">
+              Артемида может ошибаться. Проверяйте важную информацию.
+            </p>
         </div>
       </Card>
     </div>
