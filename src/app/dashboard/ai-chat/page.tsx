@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useChat } from "ai/react";
@@ -123,7 +122,7 @@ export default function AiChatPage() {
                             }
                         }}
                         placeholder="Спросите о чем угодно..."
-                        className="min-h-[36px] max-h-[120px] resize-none border-none focus-visible:ring-0 p-1.5 bg-transparent text-white placeholder:text-white/30 text-sm"
+                        className="min-h-[36px] max-h-[120px] resize-none border-none focus-visible:ring-0 focus:ring-0 focus-visible:ring-offset-0 focus:ring-offset-0 shadow-none p-1.5 bg-transparent text-white placeholder:text-white/30 text-sm"
                         rows={1}
                     />
                     <Button 
