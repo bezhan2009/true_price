@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -47,14 +46,16 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <Logo className="h-8 w-8 text-primary" />
-          <span className="text-xl font-headline font-bold">CraftSync AI</span>
-        </Link>
-        <Button asChild>
-          <Link href="/dashboard">Начать</Link>
-        </Button>
+      <header className="sticky top-0 z-50 bg-[#003135] shadow-lg">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2 group">
+            <Logo className="h-8 w-8 text-white group-hover:scale-110 transition-transform" />
+            <span className="text-xl font-headline font-black text-white tracking-tight">CraftSync AI</span>
+          </Link>
+          <Button asChild className="bg-[#003135] text-white border border-white/20 hover:bg-white/10 transition-colors">
+            <Link href="/dashboard">Начать</Link>
+          </Button>
+        </div>
       </header>
 
       <main className="flex-grow">
@@ -64,17 +65,20 @@ export default function LandingPage() {
             className="absolute inset-0 top-0 h-full w-full bg-primary/10 [mask-image:radial-gradient(100%_100%_at_top,white,transparent)]"
           />
           <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight mb-8">
               Ваш ИИ-помощник для творческого бизнеса
             </h1>
             <p className="mt-6 text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto">
               CraftSync - это универсальная платформа, которая сочетает в себе социальную коммерцию, рынок услуг и бизнес-помощника с ИИ, чтобы помочь вам процветать.
             </p>
-            <div className="mt-10 flex justify-center gap-4">
-              <Button size="lg" asChild>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <Button size="lg" asChild className="bg-[#003135] text-white hover:bg-[#004B49] shadow-lg">
+                <Link href="/dashboard">Начать</Link>
+              </Button>
+              <Button size="lg" asChild variant="default" className="bg-primary text-white shadow-lg">
                 <Link href="/dashboard">Перейти в панель</Link>
               </Button>
-              <Button size="lg" variant="outline" className="z-30">
+              <Button size="lg" variant="outline" className="z-30 bg-black text-white hover:bg-black/80 border-black">
                 Узнать больше
               </Button>
             </div>
@@ -84,7 +88,7 @@ export default function LandingPage() {
         <section className="py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
                 {landingHeroImage && (
-                    <div className="relative aspect-[16/9] w-full max-w-5xl mx-auto rounded-xl shadow-2xl overflow-hidden">
+                    <div className="relative aspect-[16/9] w-full max-w-5xl mx-auto rounded-xl shadow-2xl overflow-hidden ring-1 ring-white/10">
                         <Image
                             src={landingHeroImage.imageUrl}
                             alt={landingHeroImage.description}
@@ -97,7 +101,6 @@ export default function LandingPage() {
                 )}
             </div>
         </section>
-
 
         <section className="py-16 md:py-24 bg-primary/5">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,7 +140,7 @@ export default function LandingPage() {
                     </Button>
                 </div>
                  {landingFeatureImage1 && (
-                    <div className="relative aspect-square rounded-xl shadow-lg overflow-hidden">
+                    <div className="relative aspect-square rounded-xl shadow-lg overflow-hidden ring-1 ring-white/10">
                         <Image
                             src={landingFeatureImage1.imageUrl}
                             alt={landingFeatureImage1.description}
@@ -153,7 +156,7 @@ export default function LandingPage() {
         <section className="py-16 md:py-24 bg-primary/5">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
                  {landingFeatureImage2 && (
-                    <div className="relative aspect-square rounded-xl shadow-lg overflow-hidden md:order-2">
+                    <div className="relative aspect-square rounded-xl shadow-lg overflow-hidden md:order-2 ring-1 ring-white/10">
                         <Image
                             src={landingFeatureImage2.imageUrl}
                             alt={landingFeatureImage2.description}
@@ -176,15 +179,11 @@ export default function LandingPage() {
                 </div>
             </div>
         </section>
-
       </main>
 
       <footer className="relative bg-[#121214] overflow-hidden border-t border-white/5">
-        {/* Brushed Titanium Metal Texture Effect */}
         <div className="absolute inset-0 opacity-15 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:2px_2px]"></div>
         <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-black/20 pointer-events-none"></div>
-        
-        {/* Depth Shadow under the upper edge */}
         <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-black/60 to-transparent"></div>
 
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row justify-between items-center">
@@ -198,8 +197,6 @@ export default function LandingPage() {
             &copy; {new Date().getFullYear()} CraftSync AI. Все права защищены.
           </p>
         </div>
-        
-        {/* Subtle bottom edge reflection line */}
         <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"></div>
       </footer>
     </div>
