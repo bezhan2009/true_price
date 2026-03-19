@@ -18,6 +18,7 @@ import {
   MoreHorizontal,
   DollarSign,
   PenTool,
+  Users,
 } from "lucide-react";
 import type { NavItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ export const navItems: NavItem[] = [
   { title: "Мастер цен", href: "/dashboard/pricing", icon: DollarSign },
   { title: "AI Чат", href: "/dashboard/ai-chat", icon: MessageCircle },
   { title: "Контент", href: "/dashboard/content-generator", icon: PenTool },
+  { title: "Мэтчинг", href: "/dashboard/client-matching", icon: Users },
   { title: "Портфолио", href: "/dashboard/portfolio", icon: Clapperboard },
   { title: "Профиль", href: "/dashboard/profile", icon: Palette },
   { title: "Расписание", href: "/dashboard/schedule", icon: Calendar },
@@ -36,8 +38,9 @@ export const navItems: NavItem[] = [
 
 export function DashboardNav() {
   const pathname = usePathname();
-  const visibleItems = navItems.slice(0, 4);
-  const hiddenItems = navItems.slice(4);
+  // Показываем первые 5 элементов, остальные прячем в "Еще"
+  const visibleItems = navItems.slice(0, 5);
+  const hiddenItems = navItems.slice(5);
 
   return (
     <nav className="hidden md:flex items-center h-full gap-1">
@@ -76,7 +79,7 @@ export function DashboardNav() {
               <DropdownMenuItem key={item.title} asChild>
                 <Link
                   href={item.href}
-                  className={cn("w-full", pathname === item.href && "text-primary")}
+                  className={cn("w-full cursor-pointer", pathname === item.href && "text-primary bg-primary/5")}
                 >
                   <item.icon className="mr-2 h-4 w-4" />
                   {item.title}
@@ -88,8 +91,4 @@ export function DashboardNav() {
       )}
     </nav>
   );
-}
-
-export function DashboardNavHeader() {
-    return null;
 }
