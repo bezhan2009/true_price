@@ -19,6 +19,7 @@ import {
   DollarSign,
   PenTool,
   Users,
+  Gift,
 } from "lucide-react";
 import type { NavItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -30,6 +31,7 @@ export const navItems: NavItem[] = [
   { title: "AI Чат", href: "/dashboard/ai-chat", icon: MessageCircle },
   { title: "Контент", href: "/dashboard/content-generator", icon: PenTool },
   { title: "Мэтчинг", href: "/dashboard/client-matching", icon: Users },
+  { title: "Подарки", href: "/dashboard/gift-finder", icon: Gift },
   { title: "Портфолио", href: "/dashboard/portfolio", icon: Clapperboard },
   { title: "Профиль", href: "/dashboard/profile", icon: Palette },
   { title: "Расписание", href: "/dashboard/schedule", icon: Calendar },
@@ -38,9 +40,9 @@ export const navItems: NavItem[] = [
 
 export function DashboardNav() {
   const pathname = usePathname();
-  // Показываем первые 5 элементов, остальные прячем в "Еще"
-  const visibleItems = navItems.slice(0, 5);
-  const hiddenItems = navItems.slice(5);
+  // Показываем первые 6 элементов, остальные прячем в "Еще"
+  const visibleItems = navItems.slice(0, 6);
+  const hiddenItems = navItems.slice(6);
 
   return (
     <nav className="hidden md:flex items-center h-full gap-1">

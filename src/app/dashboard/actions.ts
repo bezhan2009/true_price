@@ -13,6 +13,10 @@ import {
   matchClientsWithCraftspeople,
   ClientNeeds,
 } from "@/ai/flows/match-clients-with-craftspeople";
+import {
+  getGiftRecommendations,
+  GiftRecommendationsInput,
+} from "@/ai/flows/gift-recommendations";
 import { craftspeople } from "@/lib/placeholder-data";
 import type {
   ContentGenerationResult,
@@ -165,4 +169,40 @@ export async function matchClientsAction(
         const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
         return { error };
     }
+}
+
+// Gift Recommendations Action
+const giftSchema = z.object({
+  recipientDescription: z.string().min(10, "Пожалуйста, опишите получателя подробнее."),
+});
+
+type GiftState = {
+  result?: { recommendations: string[] };
+  error?: string;
+  fieldErrors?: { [key: string]: string[] };
+};
+
+export async function getGiftRecommendationsAction(
+  prevState: GiftState,
+  formData: FormData
+): Promise<GiftState> {
+  const validatedFields = giftSchema.safeParse({
+    recipientDescription: formData.get("recipientDescription"),
+  });
+
+  if (!validatedFields.success) {
+    return {
+      error: "Неверный ввод.",
+      fieldErrors: validatedFields.error.flatten().fieldErrors,
+    };
+  }
+
+  try {
+    const input: GiftRecommendationsInput = validatedFields.data;
+    const result = await getGiftRecommendations(input);
+    return { result };
+  } catch (e) {
+    const error = e instanceof Error ? e.message : "Произошла неизвестная ошибка.";
+    return { error };
+  }
 }

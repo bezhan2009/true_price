@@ -1,6 +1,7 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, Pie, PieChart, Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
+import Link from "next/link";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import {
   ChartContainer,
@@ -9,9 +10,9 @@ import {
   ChartLegend,
   ChartLegendContent,
 } from "@/components/ui/chart";
-import { dashboardStats, monthlyRevenue, clientSources, profileViews, recentActivities } from "@/lib/placeholder-data";
-import { Users, DollarSign, Star, MessageSquare } from 'lucide-react';
-import { Badge } from "@/components/ui/badge";
+import { dashboardStats, monthlyRevenue, recentActivities } from "@/lib/placeholder-data";
+import { Users, DollarSign, Star, MessageSquare, Sparkles, PenTool, Gift, MessageCircle, ArrowRight } from 'lucide-react';
+import { Button } from "@/components/ui/button";
 
 const barChartConfig = {
   revenue: {
@@ -20,20 +21,6 @@ const barChartConfig = {
   },
 };
 
-const lineChartConfig = {
-    views: {
-        label: "Просмотры",
-        color: "hsl(var(--primary))",
-    }
-}
-
-const pieChartConfig = {
-    clients: {
-        label: "Клиенты"
-    },
-    ...Object.fromEntries(clientSources.map(source => [source.source, { label: source.source, color: source.fill }]))
-}
-
 const activityIcons = {
   new_client: <Users className="h-5 w-5" />,
   new_sale: <DollarSign className="h-5 w-5" />,
@@ -41,9 +28,44 @@ const activityIcons = {
   new_message: <MessageSquare className="h-5 w-5" />,
 } as const;
 
+const aiTools = [
+  { title: "AI Чат", description: "Умный бизнес-ассистент", icon: MessageCircle, href: "/dashboard/ai-chat", color: "bg-blue-500/10 text-blue-500" },
+  { title: "Мастер цен", description: "Расчет прибыльности", icon: DollarSign, href: "/dashboard/pricing", color: "bg-green-500/10 text-green-500" },
+  { title: "Контент", description: "Авто-генерация постов", icon: PenTool, href: "/dashboard/content-generator", color: "bg-purple-500/10 text-purple-500" },
+  { title: "Подарки", description: "Умный подбор идей", icon: Gift, href: "/dashboard/gift-finder", color: "bg-orange-500/10 text-orange-500" },
+  { title: "Мэтчинг", description: "Поиск партнеров", icon: Users, href: "/dashboard/client-matching", color: "bg-indigo-500/10 text-indigo-500" },
+];
+
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
+      {/* AI Hub Section */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-primary" />
+          <h2 className="text-xl font-headline font-bold">Ваш AI-инструментарий</h2>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {aiTools.map((tool) => (
+            <Link key={tool.title} href={tool.href}>
+              <Card className="h-full hover:border-primary/50 transition-all hover:-translate-y-1 group">
+                <CardContent className="p-4 flex flex-col items-center text-center gap-3">
+                  <div className={`p-3 rounded-full ${tool.color}`}>
+                    <tool.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm">{tool.title}</h3>
+                    <p className="text-xs text-muted-foreground">{tool.description}</p>
+                  </div>
+                  <ArrowRight className="h-3 w-3 opacity-0 group-hover:opacity-100 transition-opacity text-primary mt-auto" />
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Stats Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {dashboardStats.map((stat) => (
           <Card key={stat.title}>
@@ -59,7 +81,9 @@ export default function DashboardPage() {
           </Card>
         ))}
       </div>
+
       <div className="grid gap-8 lg:grid-cols-3">
+        {/* Charts */}
         <div className="lg:col-span-2 space-y-8">
              <Card>
                 <CardHeader>
@@ -90,67 +114,11 @@ export default function DashboardPage() {
                     </ChartContainer>
                 </CardContent>
             </Card>
-             <Card>
-                <CardHeader>
-                    <CardTitle>Просмотры профиля</CardTitle>
-                    <CardDescription>
-                        Просмотры вашего профиля за последнюю неделю.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="pl-2">
-                    <ChartContainer config={lineChartConfig} className="h-[250px] w-full">
-                        <ResponsiveContainer>
-                            <LineChart data={profileViews} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
-                                <CartesianGrid vertical={false} />
-                                <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={10} />
-                                <YAxis tickLine={false} axisLine={false} tickMargin={10} />
-                                <Tooltip
-                                    cursor={false}
-                                    content={<ChartTooltipContent indicator="dot" />}
-                                />
-                                <Line type="monotone" dataKey="views" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} />
-                            </LineChart>
-                        </ResponsiveContainer>
-                    </ChartContainer>
-                </CardContent>
-            </Card>
         </div>
-        <div className="lg:col-span-1 space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Источники клиентов</CardTitle>
-                    <CardDescription>
-                    Откуда приходят ваши новые клиенты.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <ChartContainer
-                    config={pieChartConfig}
-                    className="mx-auto aspect-square h-[250px]"
-                    >
-                    <ResponsiveContainer>
-                        <PieChart>
-                        <ChartTooltip
-                            cursor={false}
-                            content={<ChartTooltipContent hideLabel />}
-                        />
-                        <Pie
-                            data={clientSources}
-                            dataKey="clients"
-                            nameKey="source"
-                            innerRadius={60}
-                            strokeWidth={5}
-                        />
-                        <ChartLegend
-                            content={<ChartLegendContent nameKey="source" />}
-                            className="-translate-y-2 flex-wrap gap-2 [&>*]:basis-1/4 [&>*]:justify-center"
-                        />
-                        </PieChart>
-                    </ResponsiveContainer>
-                    </ChartContainer>
-                </CardContent>
-            </Card>
-             <Card>
+
+        {/* Recent Activity */}
+        <div className="lg:col-span-1">
+             <Card className="h-full">
                 <CardHeader>
                     <CardTitle>Недавняя активность</CardTitle>
                 </CardHeader>
