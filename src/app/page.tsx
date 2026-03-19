@@ -16,7 +16,7 @@ export default function LandingPage() {
             <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase">TruePrice</span>
           </Link>
           <Button asChild className="bg-[#003135] text-[#d4af37] border border-[#d4af37]/20 hover:bg-white/10 transition-colors px-6 font-bold rounded-full">
-            <Link href="/dashboard">Начать</Link>
+            <Link href="/dashboard">Личный кабинет</Link>
           </Button>
         </div>
       </header>
@@ -25,14 +25,17 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
           <div className="text-left">
             <h1 className="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-6 text-[#38bdf8]">
-              Найдите своего идеального творческого партнера
+              Идеальная цена для вашего товара с TruePrice AI
             </h1>
             <p className="text-lg md:text-xl text-white max-w-2xl mb-10 font-medium leading-relaxed">
-              TruePrice объединяет таланты и технологии, помогая вам управлять проектами, генерировать контент и находить идеальных партнеров в один клик.
+              Автоматизируйте расчет стоимости, анализируйте рынок и повышайте маржинальность вашего бизнеса с помощью продвинутого ИИ-аналитика.
             </p>
             <div className="flex flex-wrap gap-4">
               <Button size="lg" asChild className="bg-[#003135] text-white hover:bg-white/10 px-8 font-bold h-12 rounded-full border border-white/20">
-                <Link href="/dashboard">Найти специалиста</Link>
+                <Link href="/dashboard/pricing">Рассчитать цену</Link>
+              </Button>
+              <Button size="lg" variant="ghost" asChild className="text-white hover:bg-white/5 px-8 font-bold h-12 rounded-full border border-transparent">
+                <Link href="/dashboard/ai-chat">Спросить совета</Link>
               </Button>
             </div>
           </div>
@@ -40,11 +43,11 @@ export default function LandingPage() {
             {heroImage && (
               <Image
                 src={heroImage.imageUrl}
-                alt="Elegant artisan illustration"
+                alt="AI Pricing Analytics"
                 fill
                 className="object-contain"
                 priority
-                data-ai-hint="elegant woman fashion sketch"
+                data-ai-hint="business analytics"
               />
             )}
           </div>
@@ -61,7 +64,7 @@ export default function LandingPage() {
           </div>
           <div className="text-center md:text-right">
             <p className="text-sm font-medium text-white/50 uppercase tracking-widest">
-              &copy; 2026 TruePrice. Все права защищены.
+              &copy; 2026 TruePrice AI. Платформа умного ценообразования.
             </p>
           </div>
         </div>

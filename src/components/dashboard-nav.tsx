@@ -16,6 +16,8 @@ import {
   Scan,
   MessageCircle,
   MoreHorizontal,
+  DollarSign,
+  PenTool,
 } from "lucide-react";
 import type { NavItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -23,9 +25,11 @@ import { Button } from "./ui/button";
 
 export const navItems: NavItem[] = [
   { title: "Панель", href: "/dashboard", icon: LayoutGrid },
+  { title: "Мастер цен", href: "/dashboard/pricing", icon: DollarSign },
   { title: "AI Чат", href: "/dashboard/ai-chat", icon: MessageCircle },
-  { title: "Профиль", href: "/dashboard/profile", icon: Palette },
+  { title: "Контент", href: "/dashboard/content-generator", icon: PenTool },
   { title: "Портфолио", href: "/dashboard/portfolio", icon: Clapperboard },
+  { title: "Профиль", href: "/dashboard/profile", icon: Palette },
   { title: "Расписание", href: "/dashboard/schedule", icon: Calendar },
   { title: "AR-просмотр", href: "/dashboard/ar-preview", icon: Scan },
 ];

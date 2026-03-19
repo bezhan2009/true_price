@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview A streaming chat flow for the AI assistant.
+ * @fileOverview A streaming chat flow for the AI assistant focused on Pricing.
  *
  * - chat - A streaming flow that powers the AI chat assistant.
  */
@@ -39,7 +39,7 @@ export const chat = ai.defineFlow(
 
     const result = await ai.generate({
       system:
-        'You are the TruePrice AI Assistant. You are a professional, helpful, and friendly agent. Your responses must be in Russian. You assist with business strategies, content generation, and client matching within the TruePrice ecosystem.',
+        'Вы — ИИ-ассистент платформы TruePrice. Ваша специализация — стратегии ценообразования, анализ рынка, расчет себестоимости и максимизация прибыли. Вы помогаете пользователям правильно оценивать их товары и услуги. Ваши ответы должны быть на русском языке, профессиональными, точными и дружелюбными.',
       history: history,
       prompt: lastMessage.content,
     });
