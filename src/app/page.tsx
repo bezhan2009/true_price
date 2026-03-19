@@ -73,7 +73,7 @@ export default function LandingPage() {
               <Button size="lg" asChild>
                 <Link href="/dashboard">Перейти в панель</Link>
               </Button>
-              <Button size="lg" variant="outline">
+              <Button size="lg" variant="outline" className="z-30">
                 Узнать больше
               </Button>
             </div>
@@ -178,14 +178,28 @@ export default function LandingPage() {
 
       </main>
 
-      <footer className="bg-primary/90 text-primary-foreground">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Logo className="h-7 w-7" />
-            <span className="text-lg font-headline font-bold">CraftSync AI</span>
+      <footer className="relative bg-[#121214] overflow-hidden border-t border-white/5">
+        {/* Brushed Metal Texture Effect */}
+        <div className="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:2px_2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none"></div>
+        
+        {/* Depth Shadow */}
+        <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-black/50 to-transparent"></div>
+
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row justify-between items-center">
+          <div className="flex items-center gap-3 group cursor-default">
+            <Logo className="h-8 w-8 text-[#d4af37] drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" />
+            <span className="text-xl font-headline font-black tracking-tight bg-gradient-to-b from-[#f9e29c] via-[#d4af37] to-[#b8860b] bg-clip-text text-transparent drop-shadow-sm">
+              CraftSync AI
+            </span>
           </div>
-          <p className="mt-4 md:mt-0 text-sm">&copy; {new Date().getFullYear()} CraftSync AI. Все права защищены.</p>
+          <p className="mt-6 md:mt-0 text-[13px] font-medium tracking-wide bg-gradient-to-b from-[#f9e29c] via-[#d4af37] to-[#b8860b] bg-clip-text text-transparent drop-shadow-sm opacity-90">
+            &copy; {new Date().getFullYear()} CraftSync AI. Все права защищены.
+          </p>
         </div>
+        
+        {/* Subtle bottom edge reflection */}
+        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-white/[0.05]"></div>
       </footer>
     </div>
   );
