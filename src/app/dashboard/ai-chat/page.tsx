@@ -39,7 +39,7 @@ export default function AiChatPage() {
   useEffect(() => {
     if (textareaRef.current) {
         textareaRef.current.style.height = "auto";
-        textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 160)}px`;
+        textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
     }
   }, [input]);
 
@@ -50,11 +50,11 @@ export default function AiChatPage() {
   };
 
   return (
-    <div className="h-full flex flex-col max-w-4xl mx-auto px-4">
+    <div className="h-full flex flex-col max-w-3xl mx-auto px-4">
       <Card className="flex-1 flex flex-col overflow-hidden border-none shadow-none bg-transparent">
-        <CardHeader className="px-0">
-          <CardTitle>Чат с CraftSync AI</CardTitle>
-          <CardDescription>Ваш интеллектуальный бизнес-помощник в стиле ChatGPT</CardDescription>
+        <CardHeader className="px-0 pb-4">
+          <CardTitle className="text-xl">Чат с CraftSync AI</CardTitle>
+          <CardDescription>Ваш интеллектуальный бизнес-помощник</CardDescription>
         </CardHeader>
         
         <CardContent className="flex-1 overflow-y-auto p-0 space-y-6 pb-4 scrollbar-hide">
@@ -108,9 +108,9 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
 
-        <div className="pt-4 pb-8">
-            <form onSubmit={onFormSubmit} className="relative flex items-end w-full">
-                <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[26px] shadow-2xl transition-all focus-within:border-white/20 px-4 py-2 gap-2">
+        <div className="pt-2 pb-6">
+            <form onSubmit={onFormSubmit} className="relative flex items-end w-full max-w-2xl mx-auto">
+                <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[22px] shadow-2xl transition-all focus-within:border-white/20 px-3 py-1.5 gap-2">
                     <Textarea
                         ref={textareaRef}
                         value={input}
@@ -121,8 +121,8 @@ export default function AiChatPage() {
                                 textareaRef.current?.form?.requestSubmit();
                             }
                         }}
-                        placeholder="Напишите сообщение..."
-                        className="min-h-[44px] max-h-[160px] resize-none border-none focus-visible:ring-0 p-2 bg-transparent text-white placeholder:text-white/30"
+                        placeholder="Спросите о чем угодно..."
+                        className="min-h-[36px] max-h-[120px] resize-none border-none focus-visible:ring-0 p-1.5 bg-transparent text-white placeholder:text-white/30 text-sm"
                         rows={1}
                     />
                     <Button 
@@ -130,16 +130,16 @@ export default function AiChatPage() {
                         size="icon" 
                         disabled={isLoading || !input.trim()} 
                         className={cn(
-                            "shrink-0 rounded-full h-8 w-8 mb-1 transition-all duration-200",
+                            "shrink-0 rounded-full h-7 w-7 mb-0.5 transition-all duration-200",
                             input.trim() ? "bg-white text-black hover:bg-white/90" : "bg-white/10 text-white/20"
                         )}
                     >
-                        {isLoading ? <Loader className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                        {isLoading ? <Loader className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                     </Button>
                 </div>
             </form>
-            <p className="text-[10px] text-center mt-3 text-white/20">
-                CraftSync AI может допускать ошибки. Проверяйте важную информацию.
+            <p className="text-[9px] text-center mt-3 text-white/20">
+                CraftSync AI может ошибаться.
             </p>
         </div>
       </Card>
