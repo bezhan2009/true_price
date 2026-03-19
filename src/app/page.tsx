@@ -95,7 +95,7 @@ export default function LandingPage() {
         <section className="py-20 bg-black/30 border-t border-white/5">
           <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-left space-y-8">
-              <h2 className="text-3xl md:text-4xl font-headline font-black tracking-tighter text-[#8b5cf6] leading-[1.1]">
+              <h2 className="text-4xl md:text-5xl font-headline font-black tracking-tighter text-[#8b5cf6] leading-[1.1]">
                 Найдите своего идеального творческого партнера
               </h2>
               <p className="text-lg text-white/70 max-w-xl font-medium leading-relaxed">
