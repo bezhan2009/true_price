@@ -91,14 +91,14 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Section: Feature Cards (Narrow and Bold) */}
+        {/* Section: Feature Cards (Narrow and Bold with Animation) */}
         <section className="py-20 border-t border-white/5">
           <div className="container mx-auto px-4 flex justify-center">
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl">
               {features.map((feature, index) => (
                 <div 
                   key={index} 
-                  className="bg-[#111111] border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 transition-all duration-300 group flex flex-col items-start"
+                  className="bg-[#111111] border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group flex flex-col items-start"
                 >
                   <div className={`w-14 h-14 rounded-full ${feature.bgColor} flex items-center justify-center mb-6 shrink-0`}>
                     <feature.icon className={`h-7 w-7 ${feature.color}`} />
