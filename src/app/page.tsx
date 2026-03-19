@@ -44,33 +44,33 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="sticky top-0 z-50 bg-gradient-to-b from-[#d4af37] to-[#b8860b] shadow-lg border-b border-[#b8860b]/20">
+      <header className="sticky top-0 z-50 bg-[#003135] shadow-lg border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <Logo className="h-8 w-8 text-[#003135] group-hover:scale-105 transition-transform" />
-            <span className="text-xl font-headline font-black text-[#003135] tracking-tight uppercase">TruePrice</span>
+            <Logo className="h-8 w-8 text-[#d4af37] group-hover:scale-105 transition-transform drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" />
+            <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.3)]">TruePrice</span>
           </Link>
-          <Button asChild className="bg-[#003135] text-[#d4af37] border border-[#003135]/20 hover:bg-[#004B49] transition-colors px-6 font-bold rounded-full shadow-md">
+          <Button asChild className="bg-[#003135] text-[#d4af37] border border-[#d4af37]/30 hover:bg-[#004B49] transition-colors px-6 font-bold rounded-full shadow-md">
             <Link href="/dashboard">Начать</Link>
           </Button>
         </div>
       </header>
 
       <main className="flex-grow">
-        <section className="relative py-20 md:py-32 overflow-hidden">
+        <section className="relative py-20 md:py-32 overflow-hidden bg-[#003135]/5">
           <div
             aria-hidden="true"
             className="absolute inset-0 top-0 h-full w-full bg-primary/5 [mask-image:radial-gradient(100%_100%_at_top,white,transparent)]"
           />
           <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-r from-[#0ea5e9] to-[#38bdf8] drop-shadow-[0_0_15px_rgba(14,165,233,0.4)]">
+            <h1 className="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-r from-[#7dd3fc] to-[#38bdf8] drop-shadow-[0_0_15px_rgba(125,211,252,0.3)]">
               Найдите своего идеального творческого партнера
             </h1>
             <p className="mt-6 text-lg md:text-xl text-foreground/70 max-w-3xl mx-auto font-medium">
               TruePrice - это элитная экосистема, которая объединяет таланты и технологии для достижения безупречных результатов в вашем бизнесе.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-6">
-              <Button size="lg" asChild className="bg-[#003135] text-[#d4af37] hover:bg-[#004B49] shadow-xl px-10 font-black h-14 rounded-full border border-[#d4af37]/10 transition-all hover:scale-105">
+              <Button size="lg" asChild className="bg-[#003135] text-[#d4af37] hover:bg-[#004B49] shadow-xl px-10 font-black h-14 rounded-full border border-[#d4af37]/20 transition-all hover:scale-105">
                 <Link href="/dashboard/client-matching">Найти специалиста</Link>
               </Button>
               <Button size="lg" variant="outline" className="bg-background text-foreground hover:bg-muted border-border px-10 font-black h-14 rounded-full">
@@ -122,7 +122,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="relative bg-gradient-to-r from-[#1a1a1a] via-[#2a2a2a] to-[#1a1a1a] border-t border-white/5 py-20 overflow-hidden">
+      <footer className="relative bg-[#003135] border-t border-white/5 py-20 overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/brushed-alum.png')] pointer-events-none"></div>
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center gap-4 group">
