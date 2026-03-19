@@ -91,7 +91,7 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
 
-        <div className="pt-4">
+        <div className="pt-4 pb-8">
             <form onSubmit={onFormSubmit} className="flex gap-2 items-end bg-card p-3 rounded-xl border shadow-sm">
                 <Textarea
                     ref={textareaRef}

@@ -59,7 +59,7 @@ export default function LandingPage() {
       <main className="flex-grow">
         <section className="relative py-20 md:py-32 overflow-hidden bg-[#003135]/5">
           <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-8 bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/60">
+            <h1 className="text-4xl md:text-6xl font-headline font-black tracking-tighter mb-8 text-foreground">
               Найдите своего идеального творческого партнера
             </h1>
             <p className="mt-6 text-lg md:text-xl text-foreground/70 max-w-3xl mx-auto font-medium">
