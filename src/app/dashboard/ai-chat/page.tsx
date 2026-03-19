@@ -57,7 +57,7 @@ export default function AiChatPage() {
           <CardDescription>Ваш интеллектуальный бизнес-помощник</CardDescription>
         </CardHeader>
         
-        <CardContent className="flex-1 overflow-y-auto p-0 space-y-6 pb-4 scrollbar-hide">
+        <CardContent className="flex-1 overflow-y-auto px-1 py-0 space-y-6 pb-4 scrollbar-hide">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -72,7 +72,7 @@ export default function AiChatPage() {
               )}>
                 <Avatar className={cn(
                   "shrink-0 border border-white/10 transition-all",
-                  msg.role === "assistant" ? "h-12 w-12 -ml-2" : "h-8 w-8"
+                  msg.role === "assistant" ? "h-12 w-12" : "h-8 w-8"
                 )}>
                   {msg.role === "assistant" ? (
                     <AvatarFallback className="bg-primary/10 text-primary">
