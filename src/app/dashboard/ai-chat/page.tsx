@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Bot, User, Send, Loader, ThumbsUp, ThumbsDown } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/avatar";
 import { user as currentUser } from "@/lib/placeholder-data";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +16,7 @@ export default function AiChatPage() {
     const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
       api: "/api/flow/chat",
       initialMessages: [
-        { id: 'initial-1', role: 'assistant', content: 'Привет! Я ассистент TruePrice AI. Чем я могу помочь вам сегодня?' }
+        { id: 'initial-1', role: 'assistant', content: 'Привет! Я ассистент CraftSync AI. Чем я могу помочь вам сегодня?' }
       ],
       onError: (err) => {
          toast({
@@ -53,8 +53,8 @@ export default function AiChatPage() {
     <div className="h-full flex flex-col max-w-4xl mx-auto px-4">
       <Card className="flex-1 flex flex-col overflow-hidden border-none shadow-none bg-transparent">
         <CardHeader className="px-0">
-          <CardTitle>Чат с TruePrice AI</CardTitle>
-          <CardDescription>Ваш интеллектуальный бизнес-помощник</CardDescription>
+          <CardTitle>Чат с CraftSync AI</CardTitle>
+          <CardDescription>Ваш интеллектуальный бизнес-помощник в стиле ChatGPT</CardDescription>
         </CardHeader>
         
         <CardContent className="flex-1 overflow-y-auto p-0 space-y-6 pb-4 scrollbar-hide">
@@ -82,19 +82,14 @@ export default function AiChatPage() {
                 </Avatar>
                 <div
                   className={cn(
-                    "rounded-xl px-4 py-2 text-sm max-w-[85%] shadow-sm",
+                    "rounded-2xl px-4 py-2.5 text-sm max-w-[85%] shadow-sm",
                     msg.role === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted/50 border border-white/[0.03]"
+                      ? "bg-[#7e22ce] text-white"
+                      : "bg-[#111] border border-white/5"
                   )}
                 >
                   <div className="prose prose-sm dark:prose-invert">
-                    {msg.content.split('`').map((part, i) => {
-                        if (i % 2 === 1 && part.includes('.tsx')) {
-                            return <span key={i} className="inline-block px-2 py-0.5 rounded-full bg-[#003135] text-[#38bdf8] text-xs font-mono mx-1">{part}</span>
-                        }
-                        return part;
-                    })}
+                    {msg.content}
                   </div>
                   {msg.role === "assistant" && msg.id !== 'initial-1' && (
                     <div className="flex gap-2 mt-2 pt-2 border-t border-white/[0.05]">
@@ -114,25 +109,38 @@ export default function AiChatPage() {
         </CardContent>
 
         <div className="pt-4 pb-8">
-            <form onSubmit={onFormSubmit} className="flex gap-2 items-end bg-card p-2 pl-4 rounded-full border border-white/10 shadow-lg bg-[#003135]/50 backdrop-blur-sm">
-                <Textarea
-                    ref={textareaRef}
-                    value={input}
-                    onChange={handleInputChange}
-                    onKeyDown={(e) => {
-                        if (e.key === 'Enter' && !e.shiftKey) {
-                            e.preventDefault();
-                            textareaRef.current?.form?.requestSubmit();
-                        }
-                    }}
-                    placeholder="Напишите сообщение..."
-                    className="min-h-[40px] max-h-[160px] resize-none border-none focus-visible:ring-0 p-0 bg-transparent"
-                    rows={1}
-                />
-                <Button type="submit" size="icon" disabled={isLoading || !input} className="shrink-0 rounded-full h-10 w-10">
-                    {isLoading ? <Loader className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                </Button>
+            <form onSubmit={onFormSubmit} className="relative flex items-end w-full">
+                <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[26px] shadow-2xl transition-all focus-within:border-white/20 px-4 py-2 gap-2">
+                    <Textarea
+                        ref={textareaRef}
+                        value={input}
+                        onChange={handleInputChange}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter' && !e.shiftKey) {
+                                e.preventDefault();
+                                textareaRef.current?.form?.requestSubmit();
+                            }
+                        }}
+                        placeholder="Напишите сообщение..."
+                        className="min-h-[44px] max-h-[160px] resize-none border-none focus-visible:ring-0 p-2 bg-transparent text-white placeholder:text-white/30"
+                        rows={1}
+                    />
+                    <Button 
+                        type="submit" 
+                        size="icon" 
+                        disabled={isLoading || !input.trim()} 
+                        className={cn(
+                            "shrink-0 rounded-full h-8 w-8 mb-1 transition-all duration-200",
+                            input.trim() ? "bg-white text-black hover:bg-white/90" : "bg-white/10 text-white/20"
+                        )}
+                    >
+                        {isLoading ? <Loader className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                    </Button>
+                </div>
             </form>
+            <p className="text-[10px] text-center mt-3 text-white/20">
+                CraftSync AI может допускать ошибки. Проверяйте важную информацию.
+            </p>
         </div>
       </Card>
     </div>
