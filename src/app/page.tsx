@@ -44,13 +44,13 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="sticky top-0 z-50 bg-[#003135] shadow-xl border-b border-white/5">
+      <header className="sticky top-0 z-50 bg-[#f5f5f7] shadow-sm border-b border-black/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
             <Logo className="h-8 w-8 text-[#d4af37] group-hover:scale-110 transition-transform filter drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" />
             <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase">TruePrice</span>
           </Link>
-          <Button asChild className="bg-[#003135] text-[#d4af37] border border-[#d4af37]/30 hover:bg-white/5 transition-colors px-6 font-bold rounded-full">
+          <Button asChild className="bg-[#003135] text-[#d4af37] border border-[#d4af37]/30 hover:bg-[#004B49] transition-colors px-6 font-bold rounded-full">
             <Link href="/dashboard">Начать</Link>
           </Button>
         </div>
