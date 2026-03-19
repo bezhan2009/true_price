@@ -71,12 +71,12 @@ export default function AiChatPage() {
                 msg.role === "user" ? "flex-row-reverse" : "flex-row"
               )}>
                 <Avatar className={cn(
-                  "shrink-0 border border-white/10",
-                  msg.role === "assistant" ? "h-11 w-11" : "h-8 w-8"
+                  "shrink-0 border border-white/10 transition-all",
+                  msg.role === "assistant" ? "h-12 w-12 -ml-2" : "h-8 w-8"
                 )}>
                   {msg.role === "assistant" ? (
                     <AvatarFallback className="bg-primary/10 text-primary">
-                      <Bot className="h-6 w-6" />
+                      <Bot className="h-7 w-7" />
                     </AvatarFallback>
                   ) : (
                     <>
