@@ -64,7 +64,7 @@ export default function LandingPage() {
           </Link>
           <div className="flex items-center gap-4">
             <Button asChild className="bg-[#6366f1] text-white hover:bg-[#4f46e5] transition-colors px-6 font-bold rounded-full">
-              <Link href="/dashboard">Начать</Link>
+              <Link href="/dashboard">Начать с AI</Link>
             </Button>
           </div>
         </div>
