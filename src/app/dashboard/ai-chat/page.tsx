@@ -18,7 +18,7 @@ const formatContent = (content: string) => {
   return parts.map((part, i) => {
     if (part.match(filePattern)) {
       return (
-        <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1 mx-1 rounded-full bg-gradient-to-br from-[#003135] to-[#004B49] text-[#0ea5e9] text-[12px] font-bold border border-[#0ea5e9]/20 shadow-lg backdrop-blur-md transition-all hover:scale-105 cursor-default">
+        <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1 mx-1 rounded-full bg-primary/20 text-primary text-[12px] font-bold border border-primary/20 shadow-sm transition-all hover:scale-105 cursor-default">
           <FileCode className="h-3.5 w-3.5" />
           {part}
         </span>
@@ -75,15 +75,15 @@ export default function AiChatPage() {
   };
 
   return (
-    <div className="h-full flex flex-col max-w-5xl mx-auto px-4 sm:px-0 font-body">
+    <div className="h-full flex flex-col max-w-5xl mx-auto px-4 sm:px-0 font-body bg-transparent">
       <Card className="flex-1 flex flex-col border-none shadow-none bg-transparent overflow-hidden">
-        <CardHeader className="flex flex-row items-center gap-5 px-0 pb-8 border-b border-white/[0.03] mb-8">
-            <div className="bg-[#003135]/50 p-3 rounded-2xl shadow-xl border border-white/5 backdrop-blur-md">
-                <Bot className="h-8 w-8 text-primary" />
+        <CardHeader className="flex flex-row items-center gap-5 px-0 pb-6 border-b border-border mb-4">
+            <div className="bg-primary/10 p-2.5 rounded-xl border border-primary/20">
+                <Bot className="h-7 w-7 text-primary" />
             </div>
-            <div className="space-y-1">
-                <CardTitle className="text-3xl font-black tracking-tight text-foreground/90">TruePrice AI</CardTitle>
-                <CardDescription className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Professional Intelligence Agent</CardDescription>
+            <div className="space-y-0.5">
+                <CardTitle className="text-2xl font-black tracking-tight text-foreground/90">TruePrice AI</CardTitle>
+                <CardDescription className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">Professional Assistant</CardDescription>
             </div>
         </CardHeader>
         
@@ -92,20 +92,20 @@ export default function AiChatPage() {
             <div
               key={msg.id}
               className={cn(
-                "group flex flex-col py-8 border-b border-white/[0.02] last:border-0",
+                "group flex flex-col py-6 border-b border-border/40 last:border-0",
                 msg.role === "user" ? "items-end" : "items-start"
               )}
             >
               <div className={cn(
-                "flex items-start gap-6 max-w-[90%]",
+                "flex items-start gap-5 max-w-[90%]",
                 msg.role === "user" ? "flex-row-reverse text-right" : "flex-row text-left"
               )}>
                 <Avatar className={cn(
-                    "h-10 w-10 shrink-0 ring-1 ring-white/5 shadow-2xl",
-                    msg.role === "assistant" ? "bg-[#003135]" : "bg-muted"
+                    "h-9 w-9 shrink-0 ring-1 ring-border shadow-sm",
+                    msg.role === "assistant" ? "bg-primary/10" : "bg-muted"
                 )}>
                   {msg.role === "assistant" ? (
-                    <AvatarFallback className="bg-[#003135] text-primary-foreground"><Bot className="h-5 w-5" /></AvatarFallback>
+                    <AvatarFallback className="bg-primary/10 text-primary"><Bot className="h-5 w-5" /></AvatarFallback>
                   ) : (
                     <>
                         <AvatarImage src={currentUser.avatar} />
@@ -114,13 +114,13 @@ export default function AiChatPage() {
                   )}
                 </Avatar>
                 
-                <div className="space-y-4">
+                <div className="space-y-3">
                     <div
                         className={cn(
-                        "rounded-2xl px-7 py-6 text-[15px] leading-relaxed transition-all duration-500",
+                        "rounded-xl px-5 py-4 text-[14px] leading-relaxed transition-all",
                         msg.role === "user"
-                            ? "bg-[#1e293b] text-blue-50 border border-white/5 shadow-2xl"
-                            : "bg-card/30 border border-white/5 backdrop-blur-sm text-foreground/80 shadow-sm"
+                            ? "bg-primary text-primary-foreground border border-primary/20 shadow-md"
+                            : "bg-card border border-border text-foreground/80 shadow-sm"
                         )}
                     >
                         <div className="whitespace-pre-wrap font-medium tracking-tight">
@@ -129,11 +129,11 @@ export default function AiChatPage() {
                     </div>
                     
                     {msg.role === "assistant" && idx !== 0 && (
-                        <div className="flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-all duration-700 translate-y-2 group-hover:translate-y-0 ml-1">
-                            <button className="p-2 rounded-full hover:bg-white/5 text-muted-foreground/20 hover:text-primary transition-all active:scale-90">
+                        <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ml-1">
+                            <button className="p-1.5 rounded-md hover:bg-muted text-muted-foreground/40 hover:text-primary transition-colors">
                                 <ThumbsUp className="h-3.5 w-3.5" />
                             </button>
-                            <button className="p-2 rounded-full hover:bg-white/5 text-muted-foreground/20 hover:text-destructive transition-all active:scale-90">
+                            <button className="p-1.5 rounded-md hover:bg-muted text-muted-foreground/40 hover:text-destructive transition-colors">
                                 <ThumbsDown className="h-3.5 w-3.5" />
                             </button>
                         </div>
@@ -143,16 +143,16 @@ export default function AiChatPage() {
             </div>
           ))}
           {isLoading && messages[messages.length - 1]?.role === 'user' && (
-             <div className="flex flex-col py-8 border-b border-white/[0.02]">
-                <div className="flex items-start gap-6">
-                    <Avatar className="h-10 w-10 shrink-0 bg-[#003135] ring-1 ring-white/5 shadow-2xl">
-                        <AvatarFallback className="bg-[#003135] text-primary-foreground"><Bot className="h-5 w-5" /></AvatarFallback>
+             <div className="flex flex-col py-6 border-b border-border/40">
+                <div className="flex items-start gap-5">
+                    <Avatar className="h-9 w-9 shrink-0 bg-primary/10 ring-1 ring-border shadow-sm">
+                        <AvatarFallback className="bg-primary/10 text-primary"><Bot className="h-5 w-5" /></AvatarFallback>
                     </Avatar>
-                    <div className="bg-card/30 border border-white/5 rounded-2xl px-7 py-6 flex items-center shadow-sm backdrop-blur-sm">
-                        <div className="flex gap-2">
-                            <span className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce"></span>
-                            <span className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce [animation-delay:200ms]"></span>
-                            <span className="w-1.5 h-1.5 bg-primary/40 rounded-full animate-bounce [animation-delay:400ms]"></span>
+                    <div className="bg-card border border-border rounded-xl px-5 py-4 flex items-center shadow-sm">
+                        <div className="flex gap-1.5">
+                            <span className="w-1.5 h-1.5 bg-primary/30 rounded-full animate-bounce"></span>
+                            <span className="w-1.5 h-1.5 bg-primary/30 rounded-full animate-bounce [animation-delay:200ms]"></span>
+                            <span className="w-1.5 h-1.5 bg-primary/30 rounded-full animate-bounce [animation-delay:400ms]"></span>
                         </div>
                     </div>
                 </div>
@@ -161,12 +161,12 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
 
-        <div className="pt-8 pb-6 mt-auto">
+        <div className="pt-6 pb-4 mt-auto">
             <form 
               onSubmit={onFormSubmit} 
               className="relative"
             >
-                <div className="relative flex items-center w-full min-h-[64px] bg-[#0c0c0e] border border-white/[0.05] rounded-[32px] overflow-hidden transition-all duration-700 focus-within:ring-2 focus-within:ring-[#003135]/60 shadow-[inset_0_2px_10px_rgba(0,0,0,0.8),0_25px_50px_-12px_rgba(0,0,0,0.9)] group pl-2 pr-2">
+                <div className="relative flex items-center w-full min-h-[56px] bg-card border border-border rounded-full overflow-hidden transition-all focus-within:ring-2 focus-within:ring-primary/20 shadow-sm pl-2 pr-2">
                     <Textarea
                         ref={textareaRef}
                         value={input}
@@ -184,21 +184,21 @@ export default function AiChatPage() {
                         autoComplete="off"
                         disabled={isLoading}
                         rows={1}
-                        className="flex-1 resize-none bg-transparent border-0 shadow-none py-5 pl-6 pr-4 focus:outline-none focus:ring-0 text-[15px] font-bold text-foreground/70 placeholder:text-muted-foreground/10 leading-tight max-h-[160px] min-h-[64px]"
+                        className="flex-1 resize-none bg-transparent border-0 shadow-none py-4 pl-4 pr-2 focus:outline-none focus:ring-0 text-[14px] font-medium text-foreground/80 placeholder:text-muted-foreground/40 leading-tight max-h-[160px] min-h-[56px]"
                     />
                     <Button 
                         type="submit" 
                         size="icon" 
                         disabled={isLoading || !input}
-                        className="h-12 w-12 shrink-0 rounded-full bg-[#003135] hover:bg-[#004B49] text-white shadow-2xl transition-all active:scale-90 flex items-center justify-center mr-1 border border-white/5"
+                        className="h-10 w-10 shrink-0 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-md transition-all active:scale-95 flex items-center justify-center mr-1"
                     >
-                        {isLoading ? <Loader className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
+                        {isLoading ? <Loader className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                     </Button>
                 </div>
             </form>
-            <div className="flex justify-center mt-8">
-                <p className="text-[9px] font-black text-center text-muted-foreground/10 uppercase tracking-[0.3em] px-6 py-1.5 rounded-full border border-white/[0.02] bg-white/[0.01]">
-                   TruePrice Intelligence • Version 3.0.0
+            <div className="flex justify-center mt-6">
+                <p className="text-[9px] font-bold text-center text-muted-foreground/30 uppercase tracking-[0.2em] px-4 py-1.5 rounded-full border border-border bg-muted/20">
+                   TruePrice Intelligence • Version 3.0.1
                 </p>
             </div>
         </div>
