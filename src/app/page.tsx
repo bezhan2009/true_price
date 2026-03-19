@@ -59,8 +59,8 @@ export default function LandingPage() {
       <header className="sticky top-0 z-50 bg-[#0a0a0a]/40 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <Logo className="h-8 w-8 text-[#d4af37]" />
-            <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase">CraftSync AI</span>
+            <Logo className="h-8 w-8 text-blue-400" />
+            <span className="text-xl font-headline font-black text-blue-400 tracking-tight uppercase">CraftSync AI</span>
           </Link>
           <div className="flex items-center gap-4">
             <Button asChild className="bg-[#7e22ce] text-white hover:bg-[#6b21a8] transition-all hover:scale-105 active:scale-95 px-6 font-bold rounded-full border-none">
@@ -159,12 +159,12 @@ export default function LandingPage() {
       <footer className="bg-black/80 backdrop-blur-md py-12 border-t border-white/5">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-4">
-            <Logo className="h-10 w-10 text-[#d4af37]" />
-            <span className="text-3xl font-headline font-black tracking-tighter text-[#d4af37] uppercase">
+            <Logo className="h-10 w-10 text-blue-400" />
+            <span className="text-3xl font-headline font-black tracking-tighter text-blue-400 uppercase">
               CraftSync AI
             </span>
           </div>
-          <div className="text-[#d4af37] text-sm font-bold uppercase tracking-widest">
+          <div className="text-blue-400/80 text-sm font-bold uppercase tracking-widest">
             © 2026 CRAFTSYNC AI. ВСЕ ПРАВА ЗАЩИЩЕНЫ.
           </div>
         </div>

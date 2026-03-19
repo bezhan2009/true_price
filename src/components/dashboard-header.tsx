@@ -23,8 +23,8 @@ export function DashboardHeader() {
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b bg-background px-4 sm:px-6">
         <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
-                <Logo className="h-6 w-6 text-[#d4af37]" />
-                <span className="text-lg font-headline font-bold hidden md:inline-block uppercase tracking-tight text-[#d4af37]">CraftSync AI</span>
+                <Logo className="h-6 w-6 text-blue-400" />
+                <span className="text-lg font-headline font-bold hidden md:inline-block uppercase tracking-tight text-blue-400">CraftSync AI</span>
             </Link>
             <DashboardNav />
         </div>
@@ -43,8 +43,8 @@ export function DashboardHeader() {
                         href="/"
                         className="flex items-center gap-4 px-2.5 text-lg font-semibold"
                     >
-                        <Logo className="h-6 w-6 text-[#d4af37]" />
-                        <span className="uppercase tracking-tight text-[#d4af37]">CraftSync AI</span>
+                        <Logo className="h-6 w-6 text-blue-400" />
+                        <span className="uppercase tracking-tight text-blue-400">CraftSync AI</span>
                     </Link>
                     {navItems.map(item => (
                          <Link
