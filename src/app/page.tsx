@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
@@ -179,27 +180,27 @@ export default function LandingPage() {
       </main>
 
       <footer className="relative bg-[#121214] overflow-hidden border-t border-white/5">
-        {/* Brushed Metal Texture Effect */}
-        <div className="absolute inset-0 opacity-10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:2px_2px]"></div>
-        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent pointer-events-none"></div>
+        {/* Brushed Titanium Metal Texture Effect */}
+        <div className="absolute inset-0 opacity-15 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:2px_2px]"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-black/20 pointer-events-none"></div>
         
-        {/* Depth Shadow */}
-        <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-black/50 to-transparent"></div>
+        {/* Depth Shadow under the upper edge */}
+        <div className="absolute top-0 left-0 right-0 h-4 bg-gradient-to-b from-black/60 to-transparent"></div>
 
-        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row justify-between items-center">
+        <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center gap-3 group cursor-default">
-            <Logo className="h-8 w-8 text-[#d4af37] drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" />
-            <span className="text-xl font-headline font-black tracking-tight bg-gradient-to-b from-[#f9e29c] via-[#d4af37] to-[#b8860b] bg-clip-text text-transparent drop-shadow-sm">
+            <Logo className="h-8 w-8 text-[#d4af37] drop-shadow-[0_0_10px_rgba(212,175,55,0.5)] transition-transform duration-500 group-hover:scale-110" />
+            <span className="text-2xl font-headline font-black tracking-tighter bg-gradient-to-b from-[#f9e29c] via-[#d4af37] to-[#b8860b] bg-clip-text text-transparent drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
               CraftSync AI
             </span>
           </div>
-          <p className="mt-6 md:mt-0 text-[13px] font-medium tracking-wide bg-gradient-to-b from-[#f9e29c] via-[#d4af37] to-[#b8860b] bg-clip-text text-transparent drop-shadow-sm opacity-90">
+          <p className="mt-8 md:mt-0 text-[12px] font-bold tracking-[0.15em] uppercase bg-gradient-to-b from-[#f9e29c] via-[#d4af37] to-[#b8860b] bg-clip-text text-transparent drop-shadow-sm opacity-80">
             &copy; {new Date().getFullYear()} CraftSync AI. Все права защищены.
           </p>
         </div>
         
-        {/* Subtle bottom edge reflection */}
-        <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-white/[0.05]"></div>
+        {/* Subtle bottom edge reflection line */}
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-transparent via-white/[0.08] to-transparent"></div>
       </footer>
     </div>
   );
