@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'TruePrice AI — Умное ценообразование для вашего бизнеса',
-  description: 'Интеллектуальная платформа для расчета оптимальной стоимости товаров и максимизации прибыли.',
+  title: 'CraftSync AI — Ваш интеллектуальный партнер в творчестве',
+  description: 'Платформа для поиска мастеров, управления проектами и автоматизации творческого бизнеса.',
 };
 
 export default function RootLayout({

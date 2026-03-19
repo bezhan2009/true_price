@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview A streaming chat flow for the AI assistant focused on Pricing.
+ * @fileOverview A streaming chat flow for the AI assistant focused on the Creative Business.
  *
  * - chat - A streaming flow that powers the AI chat assistant.
  */
@@ -39,7 +39,7 @@ export const chat = ai.defineFlow(
 
     const result = await ai.generate({
       system:
-        'Вы — ИИ-ассистент платформы TruePrice. Ваша специализация — стратегии ценообразования, анализ рынка, расчет себестоимости и максимизация прибыли. Вы помогаете пользователям правильно оценивать их товары и услуги. Ваши ответы должны быть на русском языке, профессиональными, точными и дружелюбными.',
+        'Вы — ИИ-ассистент платформы CraftSync AI. Ваша специализация — творческий бизнес, поиск мастеров, расчет стоимости проектов и маркетинг уникальных товаров. Вы помогаете пользователям развивать их творческие проекты. Ваши ответы должны быть на русском языке, профессиональными и вдохновляющими.',
       history: history,
       prompt: lastMessage.content,
     });
