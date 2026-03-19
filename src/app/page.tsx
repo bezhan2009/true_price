@@ -9,6 +9,7 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#0a0a0a]">
+      {/* Header */}
       <header className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
@@ -16,47 +17,68 @@ export default function LandingPage() {
             <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase">CraftSync AI</span>
           </Link>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" asChild className="text-white hover:bg-white/5 hidden sm:inline-flex">
-              <Link href="/dashboard/client-matching">Возможности</Link>
-            </Button>
-            <Button asChild className="bg-[#d4af37] text-black hover:bg-[#c4a030] transition-colors px-6 font-bold rounded-full">
+            <Button asChild className="bg-[#6366f1] text-white hover:bg-[#4f46e5] transition-colors px-6 font-bold rounded-full">
               <Link href="/dashboard">Начать</Link>
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="flex-grow flex items-center justify-center py-12 md:py-20">
-        <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-left space-y-8">
-            <h1 className="text-4xl md:text-5xl font-headline font-black tracking-tighter text-[#8b5cf6] leading-[1.1]">
-              Найдите своего идеального творческого партнера
+      <main className="flex-grow">
+        {/* Section 1: Hero (Matching image_0.png) */}
+        <section className="flex items-center justify-center py-24 md:py-32 text-center">
+          <div className="container mx-auto px-4 space-y-10 max-w-4xl">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-black tracking-tighter text-white leading-tight">
+              Ваш ИИ-помощник для творческого бизнеса
             </h1>
-            <p className="text-lg md:text-xl text-white/70 max-w-xl font-medium leading-relaxed">
-              Опишите свой проект, и наш ИИ подберет для вас лучших мастеров. Мы анализируем навыки, стиль, бюджет и сроки, чтобы найти вашего идеального соавтора.
+            <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto font-medium leading-relaxed">
+              CraftSync - это универсальная платформа, которая сочетает в себе социальную коммерцию, рынок услуг и бизнес-помощника с ИИ, чтобы помочь вам процветать.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center gap-4">
               <Button size="lg" asChild className="bg-[#6366f1] text-white hover:bg-[#4f46e5] px-10 font-bold h-14 text-lg rounded-md">
-                <Link href="/dashboard/client-matching">Найти специалиста</Link>
+                <Link href="/dashboard">Перейти в панель</Link>
+              </Button>
+              <Button size="lg" variant="outline" asChild className="border-white/20 text-white hover:bg-white/5 px-10 font-bold h-14 text-lg rounded-md">
+                <Link href="/dashboard/ai-chat">Узнать больше</Link>
               </Button>
             </div>
           </div>
-          <div className="relative aspect-[3/4] w-full max-w-md mx-auto">
-            <div className="absolute inset-0 border-[12px] border-[#d4af37]/20 rounded-2xl -m-4"></div>
-            <div className="relative h-full w-full bg-[#1a1a1a] rounded-xl overflow-hidden shadow-2xl">
-              <Image
-                src={fashionSketch.imageUrl}
-                alt="Fashion Sketch Illustration"
-                fill
-                className="object-cover opacity-90"
-                priority
-                data-ai-hint="fashion sketch"
-              />
+        </section>
+
+        {/* Section 2: Partner Matching (Moved below) */}
+        <section className="py-20 bg-black/30 border-t border-white/5">
+          <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left space-y-8">
+              <h2 className="text-3xl md:text-4xl font-headline font-black tracking-tighter text-[#8b5cf6] leading-[1.1]">
+                Найдите своего идеального творческого партнера
+              </h2>
+              <p className="text-lg text-white/70 max-w-xl font-medium leading-relaxed">
+                Опишите свой проект, и наш ИИ подберет для вас лучших мастеров. Мы анализируем навыки, стиль, бюджет и сроки, чтобы найти вашего идеального соавтора.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Button size="lg" asChild className="bg-[#6366f1] text-white hover:bg-[#4f46e5] px-10 font-bold h-12 text-md rounded-md">
+                  <Link href="/dashboard/client-matching">Найти специалиста</Link>
+                </Button>
+              </div>
+            </div>
+            <div className="relative aspect-[3/4] w-full max-w-xs mx-auto lg:ml-auto">
+              <div className="absolute inset-0 border-[12px] border-[#d4af37]/20 rounded-2xl -m-4"></div>
+              <div className="relative h-full w-full bg-[#1a1a1a] rounded-xl overflow-hidden shadow-2xl">
+                <Image
+                  src={fashionSketch.imageUrl}
+                  alt="Fashion Sketch Illustration"
+                  fill
+                  className="object-cover opacity-90"
+                  priority
+                  data-ai-hint="fashion sketch"
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
+      {/* Footer */}
       <footer className="bg-black py-12 border-t border-white/5">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-4">
