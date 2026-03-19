@@ -54,9 +54,9 @@ export default function LandingPage() {
   const fashionSketch = placeholderImages.find(p => p.id === 'landing-feature-2') || placeholderImages[0];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0a0a0a]">
+    <div className="flex flex-col min-h-screen bg-[#0a0a0a] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-900/20 via-[#0a0a0a] to-[#0a0a0a]">
       {/* Header */}
-      <header className="sticky top-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-md border-b border-white/5">
+      <header className="sticky top-0 z-50 bg-[#0a0a0a]/40 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <Logo className="h-8 w-8 text-[#d4af37]" />
@@ -92,7 +92,7 @@ export default function LandingPage() {
         </section>
 
         {/* Section 2: Partner Matching (In the Middle) */}
-        <section className="py-20 bg-black/30 border-t border-white/5">
+        <section className="py-20 bg-black/10">
           <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-left space-y-8">
               <h2 className="text-4xl md:text-5xl font-headline font-bold tracking-tight text-white leading-[1.15] antialiased">
@@ -130,7 +130,7 @@ export default function LandingPage() {
               {features.map((feature, index) => (
                 <div 
                   key={index} 
-                  className="bg-[#111111] border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group flex flex-col items-start"
+                  className="bg-[#111111]/50 backdrop-blur-sm border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group flex flex-col items-start"
                 >
                   <div className={`w-14 h-14 rounded-full ${feature.bgColor} flex items-center justify-center mb-6 shrink-0`}>
                     <feature.icon className={`h-7 w-7 ${feature.color}`} />
@@ -147,7 +147,7 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-black py-12 border-t border-white/5">
+      <footer className="bg-black/80 backdrop-blur-md py-12 border-t border-white/5">
         <div className="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center gap-4">
             <Logo className="h-10 w-10 text-[#d4af37]" />
