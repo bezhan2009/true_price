@@ -70,9 +70,14 @@ export default function AiChatPage() {
                 "flex items-start gap-3 w-full",
                 msg.role === "user" ? "flex-row-reverse" : "flex-row"
               )}>
-                <Avatar className="h-8 w-8 shrink-0 border border-white/10">
+                <Avatar className={cn(
+                  "shrink-0 border border-white/10",
+                  msg.role === "assistant" ? "h-11 w-11" : "h-8 w-8"
+                )}>
                   {msg.role === "assistant" ? (
-                    <AvatarFallback className="bg-primary/10 text-primary"><Bot className="h-4 w-4" /></AvatarFallback>
+                    <AvatarFallback className="bg-primary/10 text-primary">
+                      <Bot className="h-6 w-6" />
+                    </AvatarFallback>
                   ) : (
                     <>
                         <AvatarImage src={currentUser.avatar} />
@@ -108,9 +113,9 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
 
-        <div className="pt-0 pb-6">
+        <div className="pt-0 pb-6 bg-transparent">
             <form onSubmit={onFormSubmit} className="relative flex items-end w-full max-w-xl mx-auto">
-                <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[22px] shadow-2xl transition-all focus-within:border-white/20 px-3 py-1.5 gap-2">
+                <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[22px] transition-all focus-within:border-white/20 px-3 py-1.5 gap-2 shadow-none ring-0">
                     <Textarea
                         ref={textareaRef}
                         value={input}
@@ -122,7 +127,7 @@ export default function AiChatPage() {
                             }
                         }}
                         placeholder="Спросите о чем угодно..."
-                        className="min-h-[36px] max-h-[120px] resize-none border-none focus-visible:ring-0 focus:ring-0 focus-visible:ring-offset-0 focus:ring-offset-0 shadow-none p-1.5 bg-transparent text-white placeholder:text-white/30 text-sm"
+                        className="min-h-[36px] max-h-[120px] resize-none border-none focus-visible:ring-0 focus:ring-0 focus-visible:ring-offset-0 focus:ring-offset-0 shadow-none p-1.5 bg-transparent text-white placeholder:text-white/30 text-sm ring-0"
                         rows={1}
                     />
                     <Button 
