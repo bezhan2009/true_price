@@ -95,7 +95,7 @@ export default function LandingPage() {
         <section className="py-20 bg-transparent">
           <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-left space-y-8">
-              <h2 className="text-4xl md:text-5xl font-headline font-medium tracking-tight text-white leading-[1.15] antialiased">
+              <h2 className="text-4xl md:text-5xl font-headline font-medium italic tracking-tight text-white leading-[1.15] antialiased">
                 Найдите своего идеального творческого партнера
               </h2>
               <p className="text-lg text-white/70 max-w-xl font-medium leading-relaxed">
