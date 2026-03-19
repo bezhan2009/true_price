@@ -74,7 +74,7 @@ export default function LandingPage() {
         {/* Section 1: Hero */}
         <section className="flex items-center justify-center py-24 md:py-32 text-center">
           <div className="container mx-auto px-4 space-y-10 max-w-4xl">
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-black tracking-tighter text-white leading-tight">
+            <h1 className="text-4xl md:text-5xl font-headline font-black tracking-tighter text-white leading-tight">
               Ваш ИИ-помощник для творческого бизнеса
             </h1>
             <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto font-medium leading-relaxed">
@@ -91,20 +91,20 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Section: Feature Cards (New) */}
+        {/* Section: Feature Cards (Narrow and Bold) */}
         <section className="py-20 border-t border-white/5">
-          <div className="container mx-auto px-4">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="container mx-auto px-4 flex justify-center">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl">
               {features.map((feature, index) => (
                 <div 
                   key={index} 
-                  className="bg-[#111111] border border-white/5 rounded-2xl p-8 hover:border-indigo-500/30 transition-all duration-300 group"
+                  className="bg-[#111111] border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 transition-all duration-300 group flex flex-col items-start"
                 >
-                  <div className={`w-12 h-12 rounded-full ${feature.bgColor} flex items-center justify-center mb-6`}>
-                    <feature.icon className={`h-6 w-6 ${feature.color}`} />
+                  <div className={`w-14 h-14 rounded-full ${feature.bgColor} flex items-center justify-center mb-6 shrink-0`}>
+                    <feature.icon className={`h-7 w-7 ${feature.color}`} />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
-                  <p className="text-white/50 leading-relaxed text-sm">
+                  <h3 className="text-2xl font-bold text-white mb-4 leading-tight">{feature.title}</h3>
+                  <p className="text-white/50 leading-relaxed text-base">
                     {feature.description}
                   </p>
                 </div>
