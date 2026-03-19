@@ -3,6 +3,52 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/icons";
 import Image from "next/image";
 import { placeholderImages } from "@/lib/placeholder-images";
+import { Calculator, Target, BarChart3, TrendingUp, Zap, Sparkles } from "lucide-react";
+
+const features = [
+  {
+    title: "Точный расчет себестоимости",
+    description: "Учитывайте всё: от материалов до амортизации оборудования и налогов.",
+    icon: Calculator,
+    color: "text-indigo-400",
+    bgColor: "bg-indigo-500/10",
+  },
+  {
+    title: "Анализ конкурентов",
+    description: "ИИ сканирует рынок и подсказывает, как выделиться на фоне похожих предложений.",
+    icon: Target,
+    color: "text-purple-400",
+    bgColor: "bg-purple-500/10",
+  },
+  {
+    title: "Прогноз маржинальности",
+    description: "Визуализируйте свою прибыль при разных сценариях цены и объема продаж.",
+    icon: BarChart3,
+    color: "text-blue-400",
+    bgColor: "bg-blue-500/10",
+  },
+  {
+    title: "Динамическое ценообразование",
+    description: "Адаптируйте цены под праздники, сезонность или изменения стоимости сырья.",
+    icon: TrendingUp,
+    color: "text-indigo-400",
+    bgColor: "bg-indigo-500/10",
+  },
+  {
+    title: "Психология цен",
+    description: "Советы по использованию 'якорных' цен и психологических порогов восприятия.",
+    icon: Zap,
+    color: "text-purple-400",
+    bgColor: "bg-purple-500/10",
+  },
+  {
+    title: "ИИ Бизнес-коуч",
+    description: "Ваш персональный советник по стратегии масштабирования вашего бренда.",
+    icon: Sparkles,
+    color: "text-blue-400",
+    bgColor: "bg-blue-500/10",
+  },
+];
 
 export default function LandingPage() {
   const fashionSketch = placeholderImages.find(p => p.id === 'landing-feature-2') || placeholderImages[0];
@@ -25,7 +71,7 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-grow">
-        {/* Section 1: Hero (Matching image_0.png) */}
+        {/* Section 1: Hero */}
         <section className="flex items-center justify-center py-24 md:py-32 text-center">
           <div className="container mx-auto px-4 space-y-10 max-w-4xl">
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-headline font-black tracking-tighter text-white leading-tight">
@@ -45,7 +91,29 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Section 2: Partner Matching (Moved below) */}
+        {/* Section: Feature Cards (New) */}
+        <section className="py-20 border-t border-white/5">
+          <div className="container mx-auto px-4">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {features.map((feature, index) => (
+                <div 
+                  key={index} 
+                  className="bg-[#111111] border border-white/5 rounded-2xl p-8 hover:border-indigo-500/30 transition-all duration-300 group"
+                >
+                  <div className={`w-12 h-12 rounded-full ${feature.bgColor} flex items-center justify-center mb-6`}>
+                    <feature.icon className={`h-6 w-6 ${feature.color}`} />
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                  <p className="text-white/50 leading-relaxed text-sm">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Section: Partner Matching */}
         <section className="py-20 bg-black/30 border-t border-white/5">
           <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-left space-y-8">
