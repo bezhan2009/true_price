@@ -63,7 +63,7 @@ export default function LandingPage() {
             <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase">CraftSync AI</span>
           </Link>
           <div className="flex items-center gap-4">
-            <Button asChild className="bg-[#a855f7] text-white hover:bg-[#9333ea] transition-colors px-6 font-bold rounded-full border-none">
+            <Button asChild className="bg-[#7e22ce] text-white hover:bg-[#6b21a8] transition-colors px-6 font-bold rounded-full border-none">
               <Link href="/dashboard">Начать с AI</Link>
             </Button>
           </div>
@@ -81,7 +81,7 @@ export default function LandingPage() {
               CraftSync - это универсальная платформа, которая сочетает в себе социальную коммерцию, рынок услуг и бизнес-помощника с ИИ, чтобы помочь вам процветать.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <Button size="lg" asChild className="bg-[#a855f7] text-white hover:bg-[#9333ea] px-10 font-bold h-14 text-lg rounded-md border-none">
+              <Button size="lg" asChild className="bg-[#7e22ce] text-white hover:bg-[#6b21a8] px-10 font-bold h-14 text-lg rounded-md border-none">
                 <Link href="/dashboard">Перейти в панель</Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="border-white/20 text-white hover:bg-white/5 px-10 font-bold h-14 text-lg rounded-md">
@@ -102,7 +102,7 @@ export default function LandingPage() {
                 Опишите свой проект, и наш ИИ подберет для вас лучших мастеров. Мы анализируем навыки, стиль, бюджет и сроки, чтобы найти вашего идеального соавтора.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Button size="lg" asChild className="bg-[#a855f7] text-white hover:bg-[#9333ea] px-10 font-bold h-12 text-md rounded-md border-none">
+                <Button size="lg" asChild className="bg-[#7e22ce] text-white hover:bg-[#6b21a8] px-10 font-bold h-12 text-md rounded-md border-none">
                   <Link href="/dashboard/client-matching">Найти специалиста</Link>
                 </Button>
               </div>
