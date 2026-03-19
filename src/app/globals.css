@@ -32,7 +32,7 @@
     --card-foreground: 0 0% 98%;
     --popover: 240 10% 5%;
     --popover-foreground: 0 0% 98%;
-    --primary: 174 80% 25%; /* Refined Cyan-Teal */
+    --primary: 263 70% 50%; /* Deep Purple */
     --primary-foreground: 0 0% 98%;
     --secondary: 240 4% 12%;
     --secondary-foreground: 0 0% 98%;
@@ -44,7 +44,7 @@
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 12%;
     --input: 240 5% 12%;
-    --ring: 174 80% 25%;
+    --ring: 263 70% 50%;
   }
 }
 
@@ -53,7 +53,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-transparent text-foreground font-body antialiased;
   }
 }
 
@@ -64,4 +64,9 @@
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Эффект стеклянных карточек для космического фона */
+.glass-card {
+  @apply bg-white/5 backdrop-blur-md border border-white/10 shadow-xl;
 }
