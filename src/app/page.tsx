@@ -41,18 +41,16 @@ const features = [
 
 export default function LandingPage() {
   const landingHeroImage = placeholderImages.find(p => p.id === "landing-hero");
-  const landingFeatureImage1 = placeholderImages.find(p => p.id === "landing-feature-1");
-  const landingFeatureImage2 = placeholderImages.find(p => p.id === "landing-feature-2");
 
   return (
     <div className="flex flex-col min-h-screen">
-      <header className="sticky top-0 z-50 bg-[#d4af37] shadow-xl border-b border-white/10">
+      <header className="sticky top-0 z-50 bg-[#003135] shadow-xl border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2 group">
-            <Logo className="h-8 w-8 text-[#003135] group-hover:scale-110 transition-transform" />
-            <span className="text-xl font-headline font-black text-[#003135] tracking-tight">TruePrice</span>
+            <Logo className="h-8 w-8 text-[#d4af37] group-hover:scale-110 transition-transform filter drop-shadow-[0_0_8px_rgba(212,175,55,0.4)]" />
+            <span className="text-xl font-headline font-black text-[#d4af37] tracking-tight uppercase">TruePrice</span>
           </Link>
-          <Button asChild className="bg-[#003135] text-white border border-white/20 hover:bg-white/10 transition-colors px-6 font-bold">
+          <Button asChild className="bg-[#003135] text-[#d4af37] border border-[#d4af37]/30 hover:bg-white/5 transition-colors px-6 font-bold rounded-full">
             <Link href="/dashboard">Начать</Link>
           </Button>
         </div>
@@ -72,7 +70,7 @@ export default function LandingPage() {
               TruePrice - это элитная экосистема, которая объединяет таланты и технологии для достижения безупречных результатов в вашем бизнесе.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-6">
-              <Button size="lg" asChild className="bg-[#003135] text-white hover:bg-[#004B49] shadow-2xl px-10 font-black h-14 rounded-full border border-white/10">
+              <Button size="lg" asChild className="bg-[#003135] text-[#d4af37] hover:bg-[#004B49] shadow-2xl px-10 font-black h-14 rounded-full border border-[#d4af37]/20">
                 <Link href="/dashboard/client-matching">Найти специалиста</Link>
               </Button>
               <Button size="lg" variant="outline" className="z-30 bg-black text-white hover:bg-black/80 border-white/10 px-10 font-black h-14 rounded-full">
@@ -88,10 +86,10 @@ export default function LandingPage() {
                     <div className="relative aspect-[16/9] w-full max-w-5xl mx-auto rounded-3xl shadow-[0_40px_100px_-15px_rgba(0,0,0,0.8)] overflow-hidden ring-1 ring-white/5">
                         <Image
                             src={landingHeroImage.imageUrl}
-                            alt="Fashion Illustration"
+                            alt="Artisan Showcase"
                             fill
                             className="object-cover"
-                            data-ai-hint="fashion woman"
+                            data-ai-hint="luxury workshop"
                         />
                          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                     </div>
@@ -124,8 +122,7 @@ export default function LandingPage() {
         </section>
       </main>
 
-      <footer className="titanium-footer border-t border-white/10 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.5)]">
-        <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+      <footer className="bg-[#003135] border-t border-white/5 shadow-[0_-20px_60px_-15px_rgba(0,0,0,0.5)]">
         <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-16 flex flex-col md:flex-row justify-between items-center">
           <div className="flex items-center gap-4 group cursor-default">
             <Logo className="h-10 w-10 text-[#d4af37] filter drop-shadow-[0_0_12px_rgba(212,175,55,0.6)] transition-all duration-700 group-hover:scale-110" />
@@ -142,7 +139,6 @@ export default function LandingPage() {
               </p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#d4af37]/30 to-transparent"></div>
       </footer>
     </div>
   );
