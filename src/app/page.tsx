@@ -7,8 +7,8 @@ import { Calculator, Target, BarChart3, TrendingUp, Zap, Sparkles } from "lucide
 
 const features = [
   {
-    title: "Точный расчет себестоимости",
-    description: "Учитывайте всё: от материалов до амортизации оборудования и налогов.",
+    title: "Интеллектуальный прайсинг",
+    description: "Автоматический расчёт идеальной цены товара на основе нейросетевого анализа конкурентов и ваших реальных затрат.",
     icon: Calculator,
     color: "text-indigo-400",
     bgColor: "bg-indigo-500/10",
