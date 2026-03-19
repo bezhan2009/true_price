@@ -107,14 +107,14 @@ export default function LandingPage() {
                 </Button>
               </div>
             </div>
-            <div className="relative aspect-[3/4] w-full max-w-xs mx-auto lg:ml-auto">
-              <div className="absolute inset-0 border-[12px] border-[#d4af37]/20 rounded-2xl -m-4"></div>
-              <div className="relative h-full w-full bg-[#1a1a1a] rounded-xl overflow-hidden shadow-2xl">
+            {/* Larger image with no background container frame */}
+            <div className="relative aspect-[3/4] w-full max-w-md mx-auto lg:ml-auto">
+              <div className="relative h-full w-full rounded-xl overflow-hidden">
                 <Image
                   src={fashionSketch.imageUrl}
                   alt="Fashion Sketch Illustration"
                   fill
-                  className="object-cover opacity-90"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
                   priority
                   data-ai-hint="fashion sketch"
                 />
