@@ -14,7 +14,7 @@ const features = [
     bgColor: "bg-indigo-500/10",
   },
   {
-    title: "Анализ конкурентов",
+    title: "Анализ рынка",
     description: "ИИ сканирует рынок и подсказывает что выгоднее всего покупать",
     icon: Target,
     color: "text-purple-400",
