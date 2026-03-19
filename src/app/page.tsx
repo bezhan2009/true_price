@@ -125,7 +125,9 @@ export default function LandingPage() {
         <section className="py-16 md:py-24">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
                 <div className="prose prose-lg">
-                    <h2 className="text-3xl md:text-4xl font-headline font-bold">От фото до продвижения в один клик</h2>
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold bg-gradient-to-r from-primary to-blue-500 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(103,58,183,0.3)]">
+                        От фото до продвижения в один клик
+                    </h2>
                     <p className="text-foreground/80">
                         Загрузите фотографию своей работы, и наш ИИ мгновенно создаст убедительные описания, релевантные хэштеги и готовые к публикации посты в социальных сетях. Тратьте меньше времени на маркетинг и больше на творчество.
                     </p>
