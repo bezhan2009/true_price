@@ -71,7 +71,7 @@ export default function LandingPage() {
       </header>
 
       <main className="flex-grow">
-        {/* Section 1: Hero */}
+        {/* Section 1: Hero (AI Assistant Focus) */}
         <section className="flex items-center justify-center py-24 md:py-32 text-center">
           <div className="container mx-auto px-4 space-y-10 max-w-4xl">
             <h1 className="text-4xl md:text-5xl font-headline font-black tracking-tighter text-white leading-tight">
@@ -91,29 +91,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Section: Feature Cards (Narrow and Bold with Animation) */}
-        <section className="py-20 border-t border-white/5">
-          <div className="container mx-auto px-4 flex justify-center">
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl">
-              {features.map((feature, index) => (
-                <div 
-                  key={index} 
-                  className="bg-[#111111] border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group flex flex-col items-start"
-                >
-                  <div className={`w-14 h-14 rounded-full ${feature.bgColor} flex items-center justify-center mb-6 shrink-0`}>
-                    <feature.icon className={`h-7 w-7 ${feature.color}`} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-4 leading-tight">{feature.title}</h3>
-                  <p className="text-white/50 leading-relaxed text-base">
-                    {feature.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Section: Partner Matching */}
+        {/* Section 2: Partner Matching (In the Middle) */}
         <section className="py-20 bg-black/30 border-t border-white/5">
           <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-left space-y-8">
@@ -141,6 +119,28 @@ export default function LandingPage() {
                   data-ai-hint="fashion sketch"
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Feature Cards (At the Bottom, narrow and premium) */}
+        <section className="py-20 border-t border-white/5">
+          <div className="container mx-auto px-4 flex justify-center">
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 max-w-5xl">
+              {features.map((feature, index) => (
+                <div 
+                  key={index} 
+                  className="bg-[#111111] border border-white/5 rounded-2xl p-10 hover:border-indigo-500/30 hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 group flex flex-col items-start"
+                >
+                  <div className={`w-14 h-14 rounded-full ${feature.bgColor} flex items-center justify-center mb-6 shrink-0`}>
+                    <feature.icon className={`h-7 w-7 ${feature.color}`} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-4 leading-tight">{feature.title}</h3>
+                  <p className="text-white/50 leading-relaxed text-base">
+                    {feature.description}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
