@@ -107,7 +107,7 @@ export default function LandingPage() {
               <h2 className="text-4xl md:text-5xl font-headline font-medium italic tracking-tight text-white leading-[1.15] antialiased">
                 Найдите своего идеального творческого партнера
               </h2>
-              <p className="text-xl text-white max-w-xl font-medium leading-relaxed">
+              <p className="text-lg text-white max-w-xl font-medium leading-relaxed">
                 Опишите свой проект, и наш ИИ подберет для вас лучших мастеров. Мы анализируем навыки, стиль, бюджет и сроки, чтобы найти вашего идеального соавтора.
               </p>
               <div className="flex flex-wrap gap-4">
