@@ -29,7 +29,7 @@ export default function LandingPage() {
       <main className="flex-grow flex items-center justify-center py-12 md:py-20">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-left space-y-8">
-            <h1 className="text-5xl md:text-7xl font-headline font-black tracking-tighter text-[#8b5cf6] leading-[1.1]">
+            <h1 className="text-4xl md:text-5xl font-headline font-black tracking-tighter text-[#8b5cf6] leading-[1.1]">
               Найдите своего идеального творческого партнера
             </h1>
             <p className="text-lg md:text-xl text-white/70 max-w-xl font-medium leading-relaxed">
