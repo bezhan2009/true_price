@@ -33,7 +33,7 @@ export default function AiChatPage() {
     const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
       api: "/api/flow/chat",
       initialMessages: [
-        { id: 'initial-1', role: 'assistant', content: 'Привет! Я Артемида. Как продвигается работа над вашим проектом в src/app/page.tsx? Я готова помочь с кодом или бизнес-стратегией.' }
+        { id: 'initial-1', role: 'assistant', content: 'Привет! Я ассистент TruePrice. Чем я могу помочь вам сегодня в управлении вашим бизнесом?' }
       ],
       onError: (err) => {
          toast({
@@ -82,7 +82,7 @@ export default function AiChatPage() {
                 <Bot className="h-8 w-8 text-primary" />
             </div>
             <div className="space-y-1">
-                <CardTitle className="text-3xl font-black tracking-tight text-foreground/90">Артемида</CardTitle>
+                <CardTitle className="text-3xl font-black tracking-tight text-foreground/90">TruePrice AI</CardTitle>
                 <CardDescription className="text-[11px] font-black uppercase tracking-[0.2em] text-muted-foreground/40">Professional Intelligence Agent</CardDescription>
             </div>
         </CardHeader>
@@ -180,7 +180,7 @@ export default function AiChatPage() {
                                 }
                             }
                         }}
-                        placeholder="Задайте вопрос Артемиде..."
+                        placeholder="Задайте вопрос TruePrice..."
                         autoComplete="off"
                         disabled={isLoading}
                         rows={1}
@@ -198,7 +198,7 @@ export default function AiChatPage() {
             </form>
             <div className="flex justify-center mt-8">
                 <p className="text-[9px] font-black text-center text-muted-foreground/10 uppercase tracking-[0.3em] px-6 py-1.5 rounded-full border border-white/[0.02] bg-white/[0.01]">
-                   Advanced Artemis Intelligence • Version 2.1.0
+                   TruePrice Intelligence • Version 3.0.0
                 </p>
             </div>
         </div>
