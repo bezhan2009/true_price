@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Bot, User, Send, Loader } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/avatar";
 import { user as currentUser } from "@/lib/placeholder-data";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
@@ -16,7 +16,7 @@ export default function AiChatPage() {
     const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
       api: "/api/flow/chat",
       initialMessages: [
-        { id: 'initial-1', role: 'assistant', content: 'Привет! Я ассистент TruePrice. Чем я могу помочь вам сегодня в управлении вашим бизнесом?' }
+        { id: 'initial-1', role: 'assistant', content: 'Привет! Я ассистент CraftSync AI. Чем я могу помочь вам сегодня?' }
       ],
       onError: (err) => {
          toast({
@@ -53,8 +53,8 @@ export default function AiChatPage() {
     <div className="h-full flex flex-col max-w-4xl mx-auto px-4">
       <Card className="flex-1 flex flex-col overflow-hidden border-none shadow-none bg-transparent">
         <CardHeader className="px-0">
-          <CardTitle>Чат с TruePrice AI</CardTitle>
-          <CardDescription>Ваш персональный бизнес-ассистент</CardDescription>
+          <CardTitle>Чат с CraftSync AI</CardTitle>
+          <CardDescription>Ваш интеллектуальный бизнес-помощник</CardDescription>
         </CardHeader>
         
         <CardContent className="flex-1 overflow-y-auto p-0 space-y-4 pb-4 scrollbar-hide">
@@ -66,7 +66,7 @@ export default function AiChatPage() {
                 msg.role === "user" ? "flex-row-reverse" : "flex-row"
               )}
             >
-              <Avatar className="h-8 w-8 shrink-0">
+              <Avatar className="h-8 w-8 shrink-0 border">
                 {msg.role === "assistant" ? (
                   <AvatarFallback className="bg-primary/10 text-primary"><Bot className="h-4 w-4" /></AvatarFallback>
                 ) : (
@@ -78,10 +78,10 @@ export default function AiChatPage() {
               </Avatar>
               <div
                 className={cn(
-                  "rounded-lg px-4 py-2 text-sm max-w-[80%]",
+                  "rounded-lg px-4 py-2 text-sm max-w-[80%] shadow-sm border",
                   msg.role === "user"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted"
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-muted border-border"
                 )}
               >
                 {msg.content}

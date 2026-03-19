@@ -12,7 +12,7 @@ export function Logo(props: SVGProps<SVGSVGElement>) {
       strokeLinejoin="round"
       {...props}
     >
-      <title>TruePrice Logo</title>
+      <title>CraftSync AI Logo</title>
       <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.77 5.82 22 7 14.14 2 9.27l6.91-1.01L12 2z" />
       <path d="M12 2v6" />
       <path d="M12 18.77v-6" />
