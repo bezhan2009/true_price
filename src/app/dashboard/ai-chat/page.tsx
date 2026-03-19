@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useChat } from "ai/react";
@@ -50,9 +51,9 @@ export default function AiChatPage() {
   };
 
   return (
-    <div className="h-full flex flex-col max-w-3xl mx-auto px-4">
+    <div className="h-full flex flex-col max-w-2xl mx-auto px-4">
       <Card className="flex-1 flex flex-col overflow-hidden border-none shadow-none bg-transparent">
-        <CardHeader className="px-0 pb-4">
+        <CardHeader className="px-0 pb-2">
           <CardTitle className="text-xl">Чат с CraftSync AI</CardTitle>
           <CardDescription>Ваш интеллектуальный бизнес-помощник</CardDescription>
         </CardHeader>
@@ -108,8 +109,8 @@ export default function AiChatPage() {
           <div ref={messagesEndRef} />
         </CardContent>
 
-        <div className="pt-2 pb-6">
-            <form onSubmit={onFormSubmit} className="relative flex items-end w-full max-w-2xl mx-auto">
+        <div className="pt-0 pb-6">
+            <form onSubmit={onFormSubmit} className="relative flex items-end w-full max-w-xl mx-auto">
                 <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[22px] shadow-2xl transition-all focus-within:border-white/20 px-3 py-1.5 gap-2">
                     <Textarea
                         ref={textareaRef}
