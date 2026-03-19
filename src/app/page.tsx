@@ -62,7 +62,7 @@ export default function LandingPage() {
             aria-hidden="true"
             className="absolute inset-0 top-0 h-full w-full bg-primary/10 [mask-image:radial-gradient(100%_100%_at_top,white,transparent)]"
           />
-          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="container relative z-20 mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
               Ваш ИИ-помощник для творческого бизнеса
             </h1>
@@ -163,7 +163,9 @@ export default function LandingPage() {
                     </div>
                 )}
                 <div className="prose prose-lg md:order-1">
-                    <h2 className="text-3xl md:text-4xl font-headline font-bold">Найдите своего идеального творческого партнера</h2>
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold bg-gradient-to-r from-primary to-blue-500 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(103,58,183,0.3)]">
+                      Найдите своего идеального творческого партнера
+                    </h2>
                     <p className="text-foreground/80">
                         Опишите свой проект, и наш ИИ подберет для вас лучших мастеров. Мы анализируем навыки, стиль, бюджет и сроки, чтобы найти вашего идеального соавтора.
                     </p>
