@@ -54,7 +54,7 @@ export default function LandingPage() {
   const fashionSketch = placeholderImages.find(p => p.id === 'landing-feature-2') || placeholderImages[0];
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-transparent">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-[#0a0a0a]/40 backdrop-blur-md border-b border-white/5">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
@@ -92,10 +92,10 @@ export default function LandingPage() {
         </section>
 
         {/* Section 2: Partner Matching (In the Middle) */}
-        <section className="py-20 bg-black/10">
+        <section className="py-20 bg-transparent">
           <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
             <div className="text-left space-y-8">
-              <h2 className="text-4xl md:text-5xl font-headline font-medium tracking-tight text-white/80 leading-[1.15] antialiased">
+              <h2 className="text-4xl md:text-5xl font-headline font-medium tracking-tight text-white leading-[1.15] antialiased">
                 Найдите своего идеального творческого партнера
               </h2>
               <p className="text-lg text-white/70 max-w-xl font-medium leading-relaxed">
