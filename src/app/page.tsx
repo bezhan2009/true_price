@@ -8,7 +8,7 @@ import { Calculator, Target, BarChart3, TrendingUp, Zap, Sparkles } from "lucide
 const features = [
   {
     title: "Интеллектуальный прайсинг",
-    description: "Автоматический расчёт идеальной цены товара на основе нейросетевого анализа конкурентов и ваших реальных затрат.",
+    description: "Автоматический расчёт идеальной цены товара",
     icon: Calculator,
     color: "text-indigo-400",
     bgColor: "bg-indigo-500/10",
