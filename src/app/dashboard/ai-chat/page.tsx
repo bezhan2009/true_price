@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useChat } from "ai/react";
@@ -57,7 +58,7 @@ export default function AiChatPage() {
           <CardDescription>Ваш интеллектуальный бизнес-помощник</CardDescription>
         </CardHeader>
         
-        <CardContent className="flex-1 overflow-y-auto px-1 py-0 space-y-6 pb-4 scrollbar-hide">
+        <CardContent className="flex-1 overflow-y-auto px-6 py-0 space-y-6 pb-4 scrollbar-hide">
           {messages.map((msg) => (
             <div
               key={msg.id}
@@ -67,12 +68,12 @@ export default function AiChatPage() {
               )}
             >
               <div className={cn(
-                "flex items-start gap-3 w-full",
+                "flex items-start gap-4 w-full",
                 msg.role === "user" ? "flex-row-reverse" : "flex-row"
               )}>
                 <Avatar className={cn(
                   "shrink-0 border border-white/10 transition-all",
-                  msg.role === "assistant" ? "h-12 w-12" : "h-8 w-8"
+                  msg.role === "assistant" ? "h-12 w-12 -ml-6" : "h-8 w-8"
                 )}>
                   {msg.role === "assistant" ? (
                     <AvatarFallback className="bg-primary/10 text-primary">
@@ -114,7 +115,7 @@ export default function AiChatPage() {
         </CardContent>
 
         <div className="pt-0 pb-6 bg-transparent">
-            <form onSubmit={onFormSubmit} className="relative flex items-end w-full max-w-xl mx-auto">
+            <form onSubmit={onFormSubmit} className="relative flex items-end w-full max-w-lg mx-auto">
                 <div className="relative flex-1 flex items-end bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-[22px] transition-all focus-within:border-white/20 px-3 py-1.5 gap-2 shadow-none ring-0">
                     <Textarea
                         ref={textareaRef}
