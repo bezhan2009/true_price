@@ -24,7 +24,7 @@ export function DashboardHeader() {
         <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
                 <Logo className="h-6 w-6 text-primary" />
-                <span className="text-lg font-headline font-bold hidden md:inline-block uppercase tracking-tight">CraftSync AI</span>
+                <span className="text-lg font-headline font-bold hidden md:inline-block uppercase tracking-tight text-[#d4af37]">TruePrice</span>
             </Link>
             <DashboardNav />
         </div>
@@ -44,7 +44,7 @@ export function DashboardHeader() {
                         className="flex items-center gap-4 px-2.5 text-lg font-semibold"
                     >
                         <Logo className="h-6 w-6 text-primary" />
-                        <span className="uppercase tracking-tight">CraftSync AI</span>
+                        <span className="uppercase tracking-tight text-[#d4af37]">TruePrice</span>
                     </Link>
                     {navItems.map(item => (
                          <Link
